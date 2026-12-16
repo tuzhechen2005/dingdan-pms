@@ -11,7 +11,7 @@
 - 上述动作返回订单，含通用字段及 `items:[{productId,name,price,unit,quantity,gift,discount,amount}],discount,source,table,date,start,minutes,code,roomOrderId?,verifiedAt?`。code 为核销码。预约单 reserved，现场餐饮/商超 active，直接使用的服务 completed。商超下单时扣库存。
 - `trade.edit {orderId,items?,discount?,note?}` 员工用完整明细替换未付款餐饮订单的菜品，可退部分菜或换菜。只改备注、整单折扣时可不传 items。退整单用 `trade.cancel {orderId}`，双端可用，限未付款未完成，住客只能取消自己的未履约单。
 - `trade.verify {orderId,code}` 店员核验预约凭证或交付商品，返回 completed 的订单。核销码错、非当日的有日期预约、重复核销均拒绝。收银统一用 order.pay，核销与付款分别记录。
-- `trade.attach {orderId,roomOrderId}` 员工将未付款订单挂至未结算的在住房，返回带 roomOrderId 的消费子单，更新父单 total。所有改动单据的接口返回消费订单。
+- `trade.attach {orderId,roomOrderId}` 员工将未付款订单挂至未结算的在住房，返回带 roomOrderId 的消费子单，更新父单 total。所有改动单据的接口返回消费订单。若前台把住客消费挂入未绑定会员的在住房，住客读取时保留消费单与凭证，省略其不可见的 roomOrderId。
 - `product.save {id?,kind,name,price,unit,discount?,soldOut?,weighted?,billing?,description?}` 员工新增或更新商品，编辑可仅传 id 与变化的字段。返回商品。新增商超商品初始库存为 0。
 - `stock.move {productId,type:'in'|'out'|'count',quantity,note?}` 员工入库、出库、盘点，返回库存流水。盘点 quantity 是目标库存。
 - `stock.export {}` 员工返回 `{rows:[{productId,name,quantity}]}`。`stock.import {rows:[{productId,quantity}]}` 员工批量设定已有商超商品库存，返回 `{count}`，整批校验。允许粘贴导出的 JSON 作为导入基础。

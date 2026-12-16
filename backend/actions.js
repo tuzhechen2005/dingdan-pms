@@ -46,8 +46,16 @@ function view(s,actor) {
   const head={role:c.role,customerId:c.customerId,today:c.today,revision:s.revision,store:s.store}
   if(c.role==='staff') return {...s,...head,daily:stay.daily(s,c.today)}
   const mine=o=>o.customerId===c.customerId
+  const own=s.orders.filter(mine)
+  const visible=new Set(own.map(o=>o.id))
+  // A guest may own a ticket charged to a room booked separately by the desk.
+  const orders=own.map(o=>{
+    if(!o.roomOrderId||visible.has(o.roomOrderId)) return o
+    const {roomOrderId,...ticket}=o
+    return ticket
+  })
   return {...head, ...stay.guestView(s,c), ...trade.guestView(s,c), ...crm.guestView(s,c),
-    orders:s.orders.filter(mine),payments:s.payments.filter(mine),logs:[],channels:['微官网']}
+    orders,payments:s.payments.filter(mine),logs:[],channels:['微官网']}
 }
 function demoState() {
   const actor={role:'staff',now:new Date().toISOString()}

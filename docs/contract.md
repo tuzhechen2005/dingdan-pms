@@ -14,7 +14,7 @@ data 公共字段 revision, today, role ('staff'|'guest'), customerId (员工为
 ## 补充字段
 
 - Bearer demo-new 对应尚未入会的 c2，便于测试住客开卡。门店名为栖湖山居。GET /api/health 不需要令牌。
-- order.quote 返回 result 为 {due,discount,pointsUsed,couponId}。order.pay 返回 result 为更新后的订单，order.paymentMethod 为收款方式，order.paymentDiscount 为本次结算减免，原价保存在 total 中。挂房子单维持 attached，通过 roomOrderId 找到结算主体。企业签单为 credit，按单核销后为 paid。房单允许签单后离店。
+- order.quote 返回 result 为 {due,discount,pointsUsed,couponId}。order.pay 返回 result 为更新后的订单，order.paymentMethod 为收款方式，order.paymentDiscount 为本次结算减免，原价保存在 total 中。挂房子单维持 attached，通过 roomOrderId 找到结算主体。住客无权查看父单时不返回该关联号，保留本人子单和核销凭证。企业签单为 credit，按单核销后为 paid。房单允许签单后离店。
 - GET /api/reports 的 data 为 {start,end,orderCount,cancelledCount,sales,received,receivable,unpaid,occupancy,byKind,byChannel,byMethod,byDay}。occupancy 为已占用房晚占比百分数（0–100）。byKind、byChannel、byMethod、byDay 均为数组，每项 {name,count,amount}，前三者依次为业态枚举、渠道中文、支付方式枚举，byDay 按日期。业态、渠道按有效订单原始消费统计，支付方式和日期按实际收款统计。房账子单只计一次。未指定日期默认今日。
 - 第三方渠道可设独立库存。开发环境可用员工动作 channel.import {externalId,channel,roomIds,checkIn,checkOut,guest,phone} 录入渠道订单，重复渠道单号防重。channel.cancel {externalId,channel} 撤单。员工可读 data.channelOrders[] {externalId,channel,orderId}。渠道联调使用本地适配接口，不连接外部商户。
 

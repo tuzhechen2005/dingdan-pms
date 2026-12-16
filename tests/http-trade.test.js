@@ -124,6 +124,7 @@ test('HTTP T01/T02/T08 桌码餐单、改菜、挂入在住房，核对房账收
   const { result:child } = await post('trade.attach',link)
   assert.equal(child.paymentStatus,'attached')
   assert.equal(child.roomOrderId,room.id)
+  assert.equal((await get('orders?kind=dining','guest'))[0].roomOrderId,room.id)
   await post('trade.attach',link,'staff',400)
   await post('order.pay',{orderId,method:'cash'},'staff',400)
   await post('trade.verify',{orderId,code:meal.code})
@@ -201,4 +202,24 @@ test('HTTP T01–T08 住客请求七个员工专属动作一律 403，订单与�
   assert.deepEqual(after.orders,before.orders)
   assert.deepEqual(after.products,before.products)
   assert.deepEqual(after.stockLogs,before.stockLogs)
+})
+
+test('HTTP A03/T08 消费挂入未关联会员的房单后，住客保留凭证且看不到该房单号', async t => {
+  const {get,post}=await client(t)
+  const {today}=await get()
+  const {result:room}=await post('room.book',{
+    roomIds:['r101'], checkIn:today, checkOut:nextDay(today), guest:'测试前台', phone:'13900000707'
+  })
+  await post('room.checkIn',{orderId:room.id})
+  const {result:meal}=await post('trade.create',{kind:'dining',items:[item('d1')]},'guest')
+  await post('trade.attach',{orderId:meal.id,roomOrderId:room.id})
+  for(const rows of [(await get('state','guest')).orders,await get('orders','guest')]){
+    const child=rows.find(o=>o.id===meal.id)
+    assert.equal(child.paymentStatus,'attached')
+    assert.equal(child.code,meal.code)
+    assert.equal(child.roomOrderId,undefined)
+    assert.ok(!JSON.stringify(rows).includes(room.id))
+    assert.ok(!JSON.stringify(rows).includes('13900000707'))
+  }
+  assert.equal((await get()).orders.find(o=>o.id===meal.id).roomOrderId,room.id)
 })
