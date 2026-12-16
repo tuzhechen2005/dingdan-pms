@@ -26,9 +26,13 @@ function reports(s,p,c) {
   assert(days>0&&days<=366,'报表请选择 1 至 366 天')
   const rows=orders(s.orders,{start,end})
   const valid=rows.filter(o=>o.status!=='cancelled')
-  const due=o=>o.total-(o.paymentDiscount||0)
+  const byId=new Map(s.orders.map(o=>[o.id,o]))
+  const current=s.orders.filter(o=>o.status!=='cancelled')
+  const settlement=o=>o.roomOrderId?byId.get(o.roomOrderId):o
+  const inPeriod=iso=>iso && localDay(iso)>=start && localDay(iso)<=end
   // Attribute attached spend to its own business and day, never to both orders.
   const sale=o=>o.kind==='stay'?o.roomTotal:o.total
+  const balance=(orders,status)=>sum(orders.filter(o=>settlement(o).paymentStatus===status),sale)
   const payments=s.payments.filter(x=>x.date>=start&&x.date<=end)
   const byDay=group(payments,'date',r=>r.amount).sort((a,b)=>a.name.localeCompare(b.name))
   const nights=s.orders.filter(o=>o.kind==='stay'&&o.status!=='cancelled').reduce((n,o)=>{
@@ -36,11 +40,23 @@ function reports(s,p,c) {
     const to=Math.min(Date.parse(o.checkedOutAt?localDay(o.checkedOutAt):o.checkOut),Date.parse(addDays(end,1)))
     return n+Math.max(0,to-from)/86400000*o.roomIds.length
   },0)
+  const capacity=s.rooms.reduce((total,r)=>{
+    if(!r.createdOn || r.createdOn<=start) return total+days
+    return total+Math.max(0,(Date.parse(end)-Date.parse(r.createdOn))/86400000+1)
+  },0)
+  const amount=r=>r.amount
   return {start,end,orderCount:valid.length,cancelledCount:rows.length-valid.length,
     sales:sum(valid,sale),received:sum(payments,r=>r.amount),
-    receivable:sum(valid.filter(o=>o.paymentStatus==='credit'),due),
-    unpaid:sum(valid.filter(o=>o.paymentStatus==='unpaid'),due),
-    occupancy:s.rooms.length?money(nights*100/(s.rooms.length*days)):0,
+    receivable:balance(valid,'credit'),unpaid:balance(valid,'unpaid'),
+    outstandingCredit:balance(current,'credit'),outstandingUnpaid:balance(current,'unpaid'),
+    occupancy:capacity?money(nights*100/capacity):0,
+    voucherIssued:sum(s.vouchers.filter(v=>inPeriod(v.createdAt)),amount),
+    voucherRedeemed:sum(valid,o=>o.voucherDiscount||0),
+    voucherOutstanding:sum(s.vouchers.filter(v=>!v.usedOrderId && v.end>=c.today),amount),
+    recharged:sum(s.walletEntries.filter(v=>v.type==='recharge' && inPeriod(v.createdAt)),amount),
+    paymentDiscount:sum(current.filter(o=>inPeriod(o.paidAt)),o=>o.paymentDiscount||0),
+    commission:sum(s.commissions.filter(v=>inPeriod(v.createdAt)),amount),
+    byChannelReceived:group(payments.map(r=>({...r,channel:byId.get(r.orderId).channel})),'channel',amount),
     byKind:group(valid,'kind',sale),byChannel:group(valid,'channel',sale),
     byMethod:group(payments,'method',r=>r.amount),byDay}
 }

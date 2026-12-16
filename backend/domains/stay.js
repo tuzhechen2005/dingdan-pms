@@ -234,7 +234,7 @@ function saveRoom(s, p, c) {
   if (room?.building !== fields.building) {
     assert(!open.some(o => o.building === fields.building), '楼栋已被包栋预订，不能添加房间')
   }
-  const saved = room || { id: c.id('room'), status: 'clean' }
+  const saved = room || { id: c.id('room'), status: 'clean', createdOn:c.today }
   if (room && room.price !== fields.price) {
     c.log('room.rate', room.name + ' 房基础价 ¥' + room.price + ' 调整为 ¥' + fields.price)
   }
@@ -416,7 +416,7 @@ function daily(s, day) {
   }
   const rates = new Map(s.rates.filter(r => r.date === day).map(r => [r.roomId, r.price]))
   const counts = { available: 0, reserved: 0, active: 0, repair: 0, hold: 0, dirty: 0 }
-  const rooms = s.rooms.map(room => {
+  const rooms = s.rooms.filter(room => !room.createdOn || room.createdOn <= day).map(room => {
     const o = inventory.get(room.id)
     const empty = BLOCKED.includes(room.status) ? room.status : 'available'
     const occupancy = o ? (o.status === 'reserved' ? 'reserved' : 'active') : empty

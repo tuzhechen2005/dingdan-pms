@@ -21,3 +21,7 @@ data 公共字段 revision, today, role ('staff'|'guest'), customerId (员工为
 - GET /api/daily?date=YYYY-MM-DD 仅员工查询单日与远期房情，省略日期为当日。data.daily 也提供当日摘要。见 [住宿分册](stay.md)。
 - POST 可带 If-Match 标头，值为上次读取的 revision 数字。冲突返回 409。Idempotency-Key 按身份隔离，同参数重放返回初次 result 和最新 data，并标记 replayed。不同操作或参数重用相同键返回 409。order.pay 可携带 expectedDue，试算后金额变化会拒绝扣款。
 - 报表 sales 按原有订单的成交价和下单日汇总，房单仅计 roomTotal，挂房子单计入自己所属的业态。received 包括余额、积分抵款及模拟收款，是经营结算口径，不等于现金流。挂企业账在结清时才计入 received。occupancy 用日期范围内已占房晚除以总可用房晚容量（含保留与维修库存），已退房取实际离店日。
+
+## 财务字段
+
+选期未付 unpaid 和应收 receivable 以各笔消费的下单日归属，跟随其结算主体的最新状态。outstandingUnpaid 与 outstandingCredit 是全店当前余额。byChannelReceived 按收款日与收款订单渠道分组。voucherIssued 为选期发行的预售券，voucherRedeemed 为选期有效房单已抵扣金额，voucherOutstanding 为全店当前未使用且有效的券面额。recharged 是选期充值额，paymentDiscount 为选期支付减免，commission 为选期分销佣金。这些单列项目不能再次加进 received。新客房自 createdOn 当日开始计入库存。
