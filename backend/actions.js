@@ -2,6 +2,7 @@
 const {assert,addDays}=require('./common')
 const {context,createState}=require('./core')
 const {checkout}=require('./billing')
+const {protectPending}=require('./payment')
 const stay=require('./domains/stay')
 const trade=require('./domains/trade')
 const crm=require('./domains/crm')
@@ -36,6 +37,7 @@ const actions={
 function dispatch(s,actor,name,p) {
   assert(Object.hasOwn(actions,name),'未找到该操作',404)
   assert(actor.role==='staff'||publicActions.has(name),'此操作仅对员工开放',403)
+  protectPending(s,name,p)
   const c=context(s,actor)
   return actions[name](s,p,c)
 }

@@ -27,6 +27,9 @@ function wxConfig(env) {
   }
   return {appId:appid,staff,exchange}
 }
+function identityHash(appId,openid) {
+  return createHash('sha256').update(appId+'|'+openid).digest('hex')
+}
 function sessionManager(db,{appId='',exchange,staff=[]}) {
   const sessions=new Map()
   async function login({code,role='guest'}) {
@@ -37,7 +40,7 @@ function sessionManager(db,{appId='',exchange,staff=[]}) {
     if(role==='staff') {
       assert(staff.includes(openid),'当前账号未获员工授权',403)
     } else {
-      const hash=createHash('sha256').update(appId+'|'+openid).digest('hex')
+      const hash=identityHash(appId,openid)
       actor.customerId='wx_'+hash.slice(0,32)
       if(!db.read().customers.some(c=>c.id===actor.customerId)) {
         db.write({key:'account:'+hash,hash},s=>{
@@ -49,7 +52,7 @@ function sessionManager(db,{appId='',exchange,staff=[]}) {
     const token=randomBytes(32).toString('base64url')
     const expiresAt=Date.now()+2*3600*1000
     for(const [k,v] of sessions) if(v.expiresAt<=Date.now()) sessions.delete(k)
-    sessions.set(token,{actor,expiresAt})
+    sessions.set(token,{actor:{...actor,openid},expiresAt})
     return {token,expiresAt,...actor}
   }
   function get(token) {
@@ -66,4 +69,4 @@ function requireSettlement(role,path,p) {
     assert(false,'请前往前台完成付款后办理',403)
   }
 }
-module.exports={wxConfig,propertySeed,sessionManager,requireSettlement}
+module.exports={wxConfig,propertySeed,sessionManager,requireSettlement,identityHash}

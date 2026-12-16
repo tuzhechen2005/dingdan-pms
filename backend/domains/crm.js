@@ -260,7 +260,8 @@ function quote(s, order, p, c) {
     const coupon = s.coupons.find(x => x.id === p.couponId && x.customerId === customer?.id)
     assert(coupon, '无效优惠券')
     assert(!coupon.usedOrderId, '优惠券已使用')
-    const day = order.kind === 'stay' ? order.checkIn : c.today
+    assert(!coupon.reservedFor || coupon.reservedFor === order.id, '优惠券正在其他订单支付中',409)
+    const day = order.kind === 'stay' ? order.checkIn : c.couponDay || c.today
     assert(day >= coupon.start && day <= coupon.end, '不在优惠券有效期内')
     assert(due >= coupon.minSpend, '未达到优惠券使用门槛')
     due = money(coupon.type === 'cash' ? Math.max(0, due - coupon.value) : due * coupon.value)

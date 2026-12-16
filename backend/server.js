@@ -11,13 +11,14 @@ const {daily} = require('./domains/stay')
 const {orders,reports} = require('./reports')
 const {version} = require('../package.json')
 const {wxConfig,propertySeed,sessionManager,requireSettlement} = require('./identity')
+const {payments,paymentProviders} = require('./payment')
 
 const demoUsers = new Map([
   ['demo-staff',{role:'staff'}],
   ['demo-guest',{role:'guest',customerId:'c1'}],
   ['demo-new',{role:'guest',customerId:'c2'}]
 ])
-async function body(req) {
+async function body(req,raw=false) {
   assert(req.headers['content-type']?.split(';')[0].trim()==='application/json','请使用 JSON',415)
   let bytes=0
   const chunks=[]
@@ -26,6 +27,7 @@ async function body(req) {
     assert(bytes<=512*1024,'请求内容过大',413)
     chunks.push(chunk)
   }
+  if(raw) return Buffer.concat(chunks)
   let p
   try { p=JSON.parse(Buffer.concat(chunks).toString()||'{}') }
   catch { assert(false,'JSON 格式错误') }
@@ -59,19 +61,30 @@ function handle(db, req, actor, url, params) {
   const {state,result,replayed}=db.write({key,hash,revision},invoke)
   return {data:view(state,actor),result,replayed}
 }
-function createServer({file=':memory:',seed,users=demoUsers,wechat,channelKeys={}}={}) {
+function createServer({file=':memory:',seed,users=demoUsers,wechat,channelKeys={},providers={}}={}) {
   const channel=Object.keys(channelKeys).length && require('./channel').makeChannelHandler({keys:channelKeys})
   if(file!==':memory:') mkdirSync(dirname(file),{recursive:true})
   const db=openStore(file,seed||(wechat?propertySeed:createState))
   const auth=wechat?sessionManager(db,wechat):users
   const mode=wechat?'wechat':'demo'
+  const gateway=wechat && payments(db,providers)
   const server=http.createServer(async (req,res)=>{
     res.setHeader('Content-Type','application/json; charset=utf-8')
     res.setHeader('Cache-Control','no-store')
     try {
       const url=new URL(req.url,'http://localhost')
       if(req.method==='GET' && url.pathname==='/api/health') {
-        return res.end(JSON.stringify({ok:true,version,mode}))
+        return res.end(JSON.stringify({ok:true,version,mode,providers:wechat?Object.keys(providers):[]}))
+      }
+      if(gateway && req.method==='POST' && url.pathname==='/api/payment/notify'){
+        try {
+          gateway.notify(req.headers,await body(req,true))
+          res.statusCode=204
+          return res.end()
+        } catch(error) {
+          res.statusCode=error.status||500
+          return res.end(JSON.stringify({code:'FAIL',message:'支付通知未通过核验'}))
+        }
       }
       const params=req.method==='POST'?await body(req):null
       if(url.pathname.startsWith('/api/channel/')) {
@@ -83,6 +96,10 @@ function createServer({file=':memory:',seed,users=demoUsers,wechat,channelKeys={
       }
       const user=auth.get(req.headers.authorization?.match(/^Bearer ([^ ]+)$/)?.[1])
       assert(user,'登录身份无效',401)
+      if(gateway && params && ['/api/payment/query','/api/payment/create'].includes(url.pathname)) {
+        const data=await gateway[url.pathname.split('/').pop()](user,params)
+        return res.end(JSON.stringify({ok:true,data}))
+      }
       if(wechat && params) requireSettlement(user.role,url.pathname,params)
       const reply=handle(db,req,{...user,now:new Date().toISOString()},url,params)
       res.end(JSON.stringify({ok:true,...reply}))
@@ -103,7 +120,8 @@ if(require.main===module) {
   const file=resolve(process.env.PMS_DB||(wechat?'.data/wechat.sqlite':'.data/property.sqlite'))
   const channelKeys=JSON.parse(process.env.PMS_CHANNEL_KEYS||'{}')
   const seed=wechat?propertySeed:process.env.PMS_EMPTY==='1'?createState:demoState
-  const server=createServer({file,seed,wechat,channelKeys})
+  const providers=wechat?paymentProviders(process.env):{}
+  const server=createServer({file,seed,wechat,channelKeys,providers})
   server.listen(Number(process.env.PORT||3789),'127.0.0.1',()=>{
     console.log('栖湖山居 PMS '+version+'  http://127.0.0.1:'+server.address().port+'  '+mode)
   })
