@@ -14,7 +14,7 @@ async function verify() {
   const evidence=[]
   async function start(){
     child=spawn(process.execPath,['backend/server.js'],{
-      env:{...process.env,PORT:'0',PMS_DB:join(dir,'store.sqlite'),PMS_EMPTY:'1'},
+      env:{PATH:process.env.PATH,PORT:'0',PMS_MODE:'demo',PMS_DB:join(dir,'store.sqlite'),PMS_EMPTY:'1'},
       stdio:['ignore','pipe','inherit']
     })
     const ready=new Promise((resolve,reject)=>{

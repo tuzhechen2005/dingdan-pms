@@ -5,6 +5,7 @@ const fs=require('node:fs')
 const path=require('node:path')
 const os=require('node:os')
 const {once}=require('node:events')
+const {spawnSync}=require('node:child_process')
 const {setTimeout:sleep}=require('node:timers/promises')
 const automator=require('miniprogram-automator')
 const {createServer}=require('../backend/server')
@@ -146,6 +147,10 @@ async function tour(){
   await tap(manage,'.gr-i','营业报表')
   const reports=await at('reports')
   await until(async()=> (await reports.data('r.received'))==='¥606','今日实收含初始 10 元')
+  const totals=await reports.data('r')
+  assert.ok(totals.channelsIn.some(row=>row.name==='前台'&&row.amount==='¥606'))
+  assert.ok(totals.other.some(row=>row.name==='未使用预售券'&&row.v==='¥100'))
+  events.push({received:totals.received,channel:totals.channelsIn[0].name,voucherOutstanding:'¥100'})
   await shot('07-reports')
   for(const name of ['breakfast','rates','channels','rooms','owners','products','stock','verify','codes',
     'members','member','companies','distribution','audit','logs','scan']){
@@ -226,6 +231,9 @@ async function run(){
   await once(srv,'listening')
   const temp=fs.mkdtempSync(path.join(os.tmpdir(),'dingdan-wx-'))
   const exceptions=[]
+  const commit=spawnSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).stdout?.trim()||null
+  const status=spawnSync('git',['status','--porcelain','--','miniprogram','project.config.json','backend','tests/verify-wx.js'],{encoding:'utf8'})
+  const evidence={commit,clean:status.status===0&&!status.stdout,passed:false,events,exceptions}
   try {
     fs.cpSync('miniprogram',path.join(temp,'miniprogram'),{recursive:true})
     fs.copyFileSync('project.config.json',path.join(temp,'project.config.json'))
@@ -237,6 +245,7 @@ async function run(){
     await journey()
     await tour()
     assert.equal(exceptions.length,0,JSON.stringify(exceptions).slice(0,900))
+    evidence.passed=true
   } catch(e){
     if(mini) {
       const pg=await mini.currentPage().catch(()=>null)
@@ -245,10 +254,13 @@ async function run(){
     }
     throw e
   } finally {
-    fs.writeFileSync(path.join(out,'trace.json'),JSON.stringify({events,exceptions},null,2))
-    if(mini) await mini.close().catch(()=>mini.disconnect())
-    await new Promise(resolve=>srv.close(resolve))
-    fs.rmSync(temp,{recursive:true,force:true})
+    try {
+      fs.writeFileSync(path.join(out,'trace.json'),JSON.stringify(evidence,null,2))
+    } finally {
+      if(mini) await mini.close().catch(()=>mini.disconnect())
+      await new Promise(resolve=>srv.close(resolve))
+      fs.rmSync(temp,{recursive:true,force:true})
+    }
   }
 }
 run().catch(e=>{console.error(e);process.exitCode=1})
