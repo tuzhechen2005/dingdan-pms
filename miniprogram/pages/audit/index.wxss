@@ -1,0 +1,12 @@
+.day { border-top: 1rpx solid var(--line); }
+.day:first-child { border-top: 0; }
+.dh { min-height: 112rpx; }
+.dt { width: 136rpx; flex: none; }
+.cell { width: 26rpx; height: 26rpx; border-radius: 4rpx; box-shadow: inset 0 0 0 2rpx #b9c3bc; }
+.cell.on { background: var(--wood); box-shadow: none; }
+.dd { padding: 4rpx 0 28rpx; }
+.gr { display: flex; padding: 8rpx 0; font-size: 26rpx; }
+.gr.mute { font-size: 24rpx; }
+.gr text { flex: 1; text-align: right; }
+.gr text:first-child { text-align: left; }
+.gr text:nth-child(2) { flex: .6; }

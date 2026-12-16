@@ -1,0 +1,50 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+<empty wx:if="{{!c}}" title="找不到这位客户" desc="返回客户列表重新选择" />
+<view wx:else class="page page-bar">
+  <view class="between top">
+    <view class="grow"><view class="row g16 base"><text class="h1">{{c.name}}</text><text class="sub">{{c.levelName}}<block wx:if="{{c.zhe}}"> · {{c.zhe}}</block></text></view><view class="num wood ph1" bindtap="call">{{c.phone}}</view></view>
+    <view class="link" bindtap="edit">编辑</view>
+  </view>
+  <view wx:if="{{c.tags.length}}" class="row g8 wrap"><text wx:for="{{c.tags}}" wx:key="*this" class="tag">{{item}}</text></view>
+
+  <view class="fig">
+    <view class="grow"><view class="num fig-n">{{c.spent}}</view><view class="sub">累计消费</view></view>
+    <view class="grow"><view class="num fig-n">{{c.balance}}</view><view class="sub">余额</view></view>
+    <view class="grow"><view class="num fig-n">{{c.points}}</view><view class="sub">积分</view></view>
+  </view>
+  <block wx:if="{{next}}"><view class="lv"><view class="lv-i" style="width:{{next.pct}}%" /></view><view class="s mute num">{{next.text}}</view></block>
+  <view wx:if="{{c.card}}" class="s mute num">卡号 {{c.card}}</view>
+
+  <view class="acts">
+    <view wx:if="{{!c.level}}" class="btn sm" hover-class="press" bindtap="join">转为会员</view>
+    <block wx:else>
+      <view class="btn sm soft" hover-class="press" bindtap="recharge">充值</view>
+      <view class="btn sm soft" hover-class="press" bindtap="coupon">发券</view>
+      <view class="btn sm soft" hover-class="press" bindtap="setLevel">调等级</view>
+    </block>
+    <view class="btn sm soft" hover-class="press" bindtap="voucher">售预售券</view>
+  </view>
+
+  <view class="sec panel">
+    <view wx:if="{{dist}}" class="li" bindtap="copyCode"><view class="grow"><view>邀请码 <text class="num b">{{dist.code}}</text></view><view class="sub num">{{dist.text}}</view></view><text class="s wood">复制</text></view>
+    <view wx:elif="{{c.level}}" class="li" hover-class="press" bindtap="distribute"><view class="grow"><view>开通分销</view><view class="sub">给这位会员一个邀请码，成交记 5% 佣金</view></view><icon name="right" size="{{30}}" color="#9ba6a0" /></view>
+    <view class="li" bindtap="{{from?'noop':'refer'}}"><text class="grow">推荐人</text><text class="sub">{{from||'未绑定，点此填写'}}</text></view>
+  </view>
+
+  <view class="sec"><seg items="{{segs}}" value="{{seg}}" bind:change="pickSeg" /></view>
+  <block wx:if="{{seg==='orders'}}">
+    <view wx:for="{{orders}}" wx:key="id" class="rw" hover-class="press" data-id="{{item.id}}" bindtap="open"><view class="grow"><view class="row g16"><text class="b clip">{{item.kind==='stay'?'住宿':item.title}}</text><text class="tag {{item.status}}">{{item.statusText}}</text></view><view class="sub num clip">{{item.sub}}</view></view><view class="right none"><view class="num">{{item.total}}</view><view class="s {{item.due?'due':'mute'}}">{{item.payText}}</view></view></view>
+    <empty wx:if="{{!orders.length}}" title="还没有消费" desc="可以直接为客人新建预订" />
+  </block>
+  <block wx:elif="{{seg==='tickets'}}">
+    <view wx:for="{{tickets}}" wx:key="id" class="rw {{item.dead?'dead':''}}" data-id="{{item.order}}" bindtap="open"><text class="num fc">{{item.face}}</text><view class="grow"><view>{{item.name}}</view><view class="sub num">{{item.sub}}</view></view><text class="s mute">{{item.dead||'可用'}}</text></view>
+    <empty wx:if="{{!tickets.length}}" title="没有券" desc="{{c.level?'用上方的“发券”送一张':'转为会员后可以发券'}}" />
+  </block>
+  <block wx:else>
+    <view wx:for="{{ledger}}" wx:key="id" class="rw"><view class="grow"><view>{{item.name}}</view><view class="sub num">{{item.at}}</view></view><view class="right num {{item.up?'wood':''}}"><view wx:if="{{item.amount}}">{{item.amount}}</view><view wx:if="{{item.points}}">{{item.points}}</view></view></view>
+    <empty wx:if="{{!ledger.length}}" title="账本是空的" desc="充值、余额消费和积分会记在这里" />
+  </block>
+</view>
+<view wx:if="{{c}}" class="bar"><view class="btn grow" hover-class="press" bindtap="book">为{{c.name}}新建预订</view></view>
+</pg>
+<ui-sheet id="sheet" />

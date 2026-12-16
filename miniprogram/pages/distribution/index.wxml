@@ -1,0 +1,38 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+<empty wx:if="{{denied}}" title="营销数据仅员工可见" desc="切换到员工身份后查看" />
+<view wx:else class="page">
+  <seg items="{{segs}}" value="{{seg}}" bind:change="pickSeg" />
+
+  <block wx:if="{{seg==='coupon'}}">
+    <view class="between hd"><text class="sub">客人可在小程序自行领取，每人每活动一张</text><view class="btn sm" hover-class="press" bindtap="addCoupon">新建</view></view>
+    <view wx:for="{{templates}}" wx:key="id" class="rw" hover-class="press" data-id="{{item.id}}" bindtap="editCoupon">
+      <text class="num fc">{{item.face}}</text>
+      <view class="grow"><view class="row g16"><text class="b clip">{{item.name}}</text><text class="tag {{item.state==='进行中'?'woods':''}}">{{item.state}}</text></view><view class="sub num">{{item.cond}}，{{item.span}}</view></view>
+      <view class="right none s ink2 num"><view>领 {{item.got}}</view><view>用 {{item.used}}</view></view>
+    </view>
+    <empty wx:if="{{!templates.length}}" title="还没有券活动" desc="建一个，让客人多来一次" action="新建券活动" bind:action="addCoupon" />
+  </block>
+
+  <block wx:elif="{{seg==='voucher'}}">
+    <view class="between hd"><view><view class="sub num">未使用 {{vN}} 张</view><view class="num sum">{{vLeft}}</view></view><view class="btn sm" hover-class="press" bindtap="issue">售一张</view></view>
+    <view wx:for="{{vouchers}}" wx:key="id" class="rw {{item.on?'':'dead'}}">
+      <text class="num fc">{{item.face}}</text>
+      <view class="grow" data-t="{{item.code}}" bindtap="copy"><view class="num b">{{item.code}}</view><view class="sub num">{{item.who}} · {{item.end}}止</view></view>
+      <text class="s {{item.order?'wood':'mute'}}" data-id="{{item.order}}" bindtap="open">{{item.state}}</text>
+    </view>
+    <empty wx:if="{{!vouchers.length}}" title="还没有售出预售券" desc="客人先付房费，订房时凭券码抵扣" action="售一张" bind:action="issue" />
+  </block>
+
+  <block wx:else>
+    <view class="between hd"><view><view class="sub">累计佣金</view><view class="num sum">{{dSum}}</view></view><view class="btn sm" hover-class="press" bindtap="addDist">开通分销</view></view>
+    <view class="sub">预售和微官网成交记 5%，只记账，不自动打款。</view>
+    <view wx:for="{{dists}}" wx:key="id" class="rw" hover-class="press" data-id="{{item.customerId}}" bindtap="member">
+      <view class="grow"><view class="row g16"><text class="b">{{item.who}}</text><text class="tag num">{{item.code}}</text></view><view class="sub num">引来 {{item.visits}} 位，成交 {{item.sales}}</view></view>
+      <text class="num">{{item.commission}}</text><icon name="right" size="{{30}}" color="#9ba6a0" />
+    </view>
+    <empty wx:if="{{!dists.length}}" title="还没有分销伙伴" desc="为会员开通后，他们可以用邀请码带客" action="开通分销" bind:action="addDist" />
+    <view wx:if="{{comms.length}}" class="sec"><view class="sec-h"><text class="sec-t">佣金明细</text></view><view class="panel-p"><view wx:for="{{comms}}" wx:key="id" class="kv"><text class="k num">{{item.at}} {{item.who}}</text><text class="v num">{{item.amount}}</text></view></view></view>
+  </block>
+</view>
+</pg>
+<ui-sheet id="sheet" />

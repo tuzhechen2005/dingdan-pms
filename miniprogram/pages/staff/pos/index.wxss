@@ -1,0 +1,6 @@
+.main { padding: 16rpx 0 40rpx; }
+.mn-t { font-size: 50rpx; line-height: 80rpx; }
+.mn-b { display: inline-flex; align-items: center; gap: 8rpx; height: 68rpx; padding: 0 28rpx; margin-top: 28rpx; background: #f3f4f0; color: #22392f; border-radius: 16rpx; font-size: 27rpx; font-weight: 600; }
+.grid { display: flex; flex-wrap: wrap; gap: 18rpx; margin-top: 28rpx; }
+.gi { position: relative; width: calc((100% - 18rpx) / 2); background: #fff; border-radius: 20rpx; box-shadow: var(--lift); padding: 26rpx; }
+.gi-n { position: absolute; right: 28rpx; top: 24rpx; font-size: 30rpx; color: var(--ink3); }

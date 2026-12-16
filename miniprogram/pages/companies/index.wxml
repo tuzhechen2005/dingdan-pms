@@ -1,0 +1,17 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+<empty wx:if="{{denied}}" title="企业资料仅员工可见" desc="切换到员工身份后查看" />
+<view wx:else class="page">
+  <view class="between"><view><view class="sub">挂账待结</view><view class="num sum">{{owe}}</view></view><view class="btn sm" hover-class="press" bindtap="add">新增企业</view></view>
+  <view wx:for="{{rows}}" wx:for-item="c" wx:key="id" class="co">
+    <view class="between"><view class="row g16 grow"><text class="h2 clip">{{c.name}}</text><text wx:if="{{c.warning}}" class="tag warn">额度将满</text></view><view class="link" data-id="{{c.id}}" bindtap="edit">编辑</view></view>
+    <view class="sub num">协议房价 {{c.zhe}} · 共 {{c.count}} 单</view>
+    <view class="mt"><view class="mt-i {{c.warning?'hot':''}}" style="width:{{c.pct}}%" /></view>
+    <view class="between s num"><text class="{{c.warning?'due':'ink2'}}">已挂 {{c.receivable}}</text><text class="mute">上限 {{c.limit}}，还能挂 {{c.left}}</text></view>
+    <view class="between ba"><view>预存余额 <text class="num b">{{c.balance}}</text></view><view class="btn sm soft" hover-class="press" data-id="{{c.id}}" bindtap="recharge">记预存</view></view>
+    <view class="between op" hover-class="press" data-id="{{c.id}}" bindtap="toggle"><text>{{c.credit.length?c.credit.length+' 笔挂账待结':'没有待结的挂账'}}</text><icon wx:if="{{c.credit.length}}" name="down" size="{{30}}" color="#6f7c76" /></view>
+    <block wx:if="{{c.on}}"><view wx:for="{{c.credit}}" wx:key="id" class="cr"><view class="grow" data-id="{{item.id}}" bindtap="openOrder"><view class="clip">{{item.name}}</view><view class="sub num clip">{{item.guest}} {{item.sub}}</view></view><text class="num none">{{item.dueText}}</text><view class="btn sm {{item.short?'off':'ghost'}}" hover-class="press" data-id="{{item.id}}" data-company="{{c.id}}" bindtap="settle">结清</view></view></block>
+  </view>
+  <empty wx:if="{{!rows.length}}" title="还没有企业客户" desc="建档后可给协议房价，也能签单挂账" action="新增企业" bind:action="add" />
+</view>
+</pg>
+<ui-sheet id="sheet" />

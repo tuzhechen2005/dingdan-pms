@@ -1,0 +1,20 @@
+<view wx:if="{{load==='ok'}}">
+  <view class="deep td" hover-class="press" data-url="/pages/reports/index" bindtap="go">
+    <view class="deep-bg"><scene kind="band" light="forest" h="{{360}}" /></view>
+    <view class="deep-in pad">
+      <view class="between">
+        <view class="grow"><view class="sub">今日实收</view><view class="num td-m">{{r?r.received:'—'}}</view></view>
+        <view wx:if="{{bars.length}}" class="sp" aria-label="近七日实收 {{week}}"><view wx:for="{{bars}}" wx:key="d" class="sp-c"><view class="sp-a"><view class="sp-b {{item.on?'on':''}}" style="height:{{item.h}}%" /></view><text>{{item.w}}</text></view></view>
+      </view>
+      <view class="row td-f"><view class="grow"><view class="num td-n">{{r?r.sales:'—'}}</view><view class="sub">营业额</view></view><view class="grow"><view class="num td-n">{{r?r.unpaid:'—'}}</view><view class="sub">待收</view></view><view class="grow"><view class="num td-n">{{r?r.occ+'%':'—'}}</view><view class="sub">入住率</view></view></view>
+    </view>
+  </view>
+  <view class="pad">
+    <view wx:for="{{groups}}" wx:for-item="g" wx:key="title" class="gr">
+      <view class="song gr-t">{{g.title}}</view>
+      <view class="panel">
+        <view wx:for="{{g.rows}}" wx:key="name" class="gr-i" hover-class="press" data-url="{{item.url}}" bindtap="go"><view class="ico gr-c"><icon name="{{item.icon}}" size="{{34}}" color="#2b4a40" /></view><text class="grow">{{item.name}}</text><text class="s {{item.hot?'due':'mute'}}">{{item.note}}</text><icon name="right" size="{{28}}" color="#9ba6a0" /></view>
+      </view>
+    </view>
+  </view>
+</view>

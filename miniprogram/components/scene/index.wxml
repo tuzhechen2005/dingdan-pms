@@ -1,0 +1,1 @@
+<image src="{{src}}" mode="aspectFill" style="display:block;width:100%;height:{{h}}rpx" />

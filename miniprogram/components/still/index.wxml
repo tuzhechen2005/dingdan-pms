@@ -1,0 +1,1 @@
+<view class="st-box {{plain?'st-plain':''}}" style="width:{{size}}rpx;height:{{size}}rpx"><image src="{{src}}" class="st-img" /></view>

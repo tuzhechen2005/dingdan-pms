@@ -1,0 +1,28 @@
+{
+  "description": "订单来了 · 栖湖山居单店 PMS",
+  "miniprogramRoot": "miniprogram/",
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "dingdanlaile",
+  "libVersion": "3.3.4",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "ignoreUploadUnusedFiles": true,
+    "babelSetting": { "ignore": [], "disablePlugins": [], "outputPath": "" }
+  },
+  "packOptions": { "ignore": [], "include": [] },
+  "condition": {
+    "miniprogram": {
+      "list": [
+        { "name": "员工端", "pathName": "pages/staff/index", "query": "" },
+        { "name": "住客端", "pathName": "pages/guest/index", "query": "" },
+        { "name": "桌码 A01 点餐", "pathName": "pages/scan/index", "query": "source=table&table=A01" },
+        { "name": "统一码点餐", "pathName": "pages/scan/index", "query": "source=qr" }
+      ]
+    }
+  }
+}

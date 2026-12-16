@@ -1,0 +1,1 @@
+<image src="{{src}}" style="width:{{size}}rpx;height:{{size}}rpx;flex:none;display:block" />

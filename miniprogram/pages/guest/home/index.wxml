@@ -1,0 +1,58 @@
+<view wx:if="{{load==='ok'}}">
+  <view class="hero">
+    <scene kind="stream" h="{{780}}" light="{{light}}" />
+    <view class="hero-t {{dark?'dark':''}}" style="top:{{top+52}}px"><view class="hero-h">{{hello}}</view><view class="song hero-n">{{name}}</view><view class="hero-a">{{address}}</view></view>
+  </view>
+  <view class="pad">
+    <view wx:if="{{trip}}" class="ticket" hover-class="press" data-url="/pages/order/index?id={{trip.id}}" bindtap="go">
+      <view class="song tk-h">{{trip.head}}</view>
+      <view class="row base g24 mt16"><text class="num tk-r">{{trip.rooms}}</text><text class="sub">{{trip.where}}</text></view>
+      <view class="sub num mt8">{{trip.span}}<block wx:if="{{trip.bf}}"> · {{trip.bf}}</block></view>
+      <view wx:if="{{trip.here}}" class="pb"><view class="pb-i" style="width:{{trip.pct}}%" /></view>
+      <view class="tk-a">
+        <block wx:if="{{trip.here}}">
+          <view class="btn sm" hover-class="press" data-url="/pages/scan/index" catchtap="go">点餐</view>
+          <view class="btn sm soft" hover-class="press" catchtap="explore">今天玩什么</view>
+          <view class="btn sm soft" hover-class="press" catchtap="call">联系前台</view>
+        </block>
+        <block wx:else>
+          <view wx:if="{{trip.owe}}" class="btn sm pay" hover-class="press" data-url="/pages/cashier/index?id={{trip.id}}" catchtap="go">付房费 {{trip.owe}}</view>
+          <view class="btn sm soft" hover-class="press" catchtap="explore">先把体验约好</view>
+        </block>
+      </view>
+    </view>
+    <view wx:else class="ticket">
+      <view class="row" hover-class="press" bindtap="dates">
+        <view class="grow"><view class="sub">入住 {{inWeek}}</view><view class="dd">{{inText}}</view></view>
+        <view class="sub num nn">{{n}} 晚</view>
+        <view class="grow right"><view class="sub">离店 {{outWeek}}</view><view class="dd">{{outText}}</view></view>
+      </view>
+      <view class="btn mt24" hover-class="press" bindtap="find">看看有什么房</view>
+    </view>
+    <view wx:if="{{isNew}}" class="join" hover-class="press" data-url="/pages/wallet/index?join=1" bindtap="go"><view class="grow"><view class="b">办一张山居会员卡</view><view class="sub">免费，住宿享会员价，另送新会员礼券</view></view><icon name="right" size="{{32}}" color="#2b4a40" /></view>
+    <view wx:elif="{{gifts}}" class="join" hover-class="press" data-url="/pages/wallet/index" bindtap="go"><view class="grow"><view class="b">有 {{gifts}} 张度假券可领</view><view class="sub">订房、用餐和体验付款时都能选用</view></view><icon name="right" size="{{32}}" color="#2b4a40" /></view>
+  </view>
+
+  <view class="sec">
+    <view class="pad sec-h"><text class="song ttl">住在哪一处</text><view class="link lk" bindtap="find">全部房型</view></view>
+    <scroll-view scroll-x class="hs" enhanced show-scrollbar="{{false}}">
+      <view wx:for="{{houses}}" wx:key="name" class="hs-i" hover-class="press" bindtap="find">
+        <view class="hs-p"><scene kind="{{item.scene}}" h="{{360}}" w="{{520}}" light="{{light}}" /></view>
+        <view class="between base mt16"><text class="song hs-n">{{item.name}}</text><text class="num s ink2">{{item.price}} 起</text></view>
+        <view class="sub clip">{{item.types}}</view>
+        <view class="s {{item.left?'wood':'mute'}}">{{item.left?inText+'尚有 '+item.left+' 间':'这天住满了'}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="pad sec">
+    <view class="sec-h"><text class="song ttl">今天可以做的事</text><view class="link lk" bindtap="explore">全部</view></view>
+    <view wx:for="{{picks}}" wx:key="id" class="pk" hover-class="press" data-kind="{{item.kind}}" data-id="{{item.id}}" bindtap="openPick">
+      <text class="pk-t">{{item.tag}}</text>
+      <view class="grow"><view class="pk-n">{{item.name}}</view><view class="sub">{{item.desc}}</view></view>
+      <view class="num none">{{item.price}}<text class="s mute">/{{item.unit}}</text></view>
+    </view>
+  </view>
+  <view class="foot"><view class="song">{{name}}</view><view class="sub">{{address}}</view><view class="link num" bindtap="call"><icon name="phone" size="{{28}}" color="#2b4a40" />{{phone}}</view></view>
+</view>
+<date-range id="dates" />

@@ -1,0 +1,21 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+<empty wx:if="{{denied}}" title="客户资料仅员工可见" desc="切换到员工身份后查看" />
+<view wx:else class="page">
+  <view class="row g16">
+    <view class="search grow"><icon name="search" size="{{32}}" color="#6f7c76" /><input placeholder="姓名、手机号、卡号、标签" placeholder-class="ph" value="{{q}}" bindinput="input" confirm-type="search" /></view>
+    <view class="btn add" hover-class="press" bindtap="add">新建</view>
+  </view>
+  <scroll-view scroll-x class="chips-x lv" enhanced show-scrollbar="{{false}}"><view wx:for="{{levels}}" wx:key="value" class="chip num {{level===item.value?'on':''}}" data-v="{{item.value}}" bindtap="pickLevel">{{item.label}}</view></scroll-view>
+  <view wx:for="{{rows}}" wx:key="id" class="cu" hover-class="press" data-id="{{item.id}}" bindtap="open">
+    <view class="grow">
+      <view class="row g16"><text class="h2 clip">{{item.name}}</text><text class="tag {{item.member?'woods':''}}">{{item.levelName}}</text></view>
+      <view class="sub num">{{item.phone}}</view>
+      <view wx:if="{{item.tags.length}}" class="row g16 wrap s mute"><text wx:for="{{item.tags}}" wx:for-item="t" wx:key="*this">{{t}}</text></view>
+    </view>
+    <view class="right none"><view class="num">{{item.spent}}</view><view class="s mute num">{{item.balance?'余额 '+item.balance:'累计消费'}}</view></view>
+    <icon name="right" size="{{30}}" color="#9ba6a0" />
+  </view>
+  <empty wx:if="{{!rows.length}}" title="没有这位客户" desc="换个词再找，或直接建档" action="新建客户" bind:action="add" />
+</view>
+</pg>
+<ui-sheet id="sheet" />

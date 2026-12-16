@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "tab-rooms": "./rooms/index",
+    "tab-orders": "./orders/index",
+    "tab-pos": "./pos/index",
+    "tab-manage": "./manage/index"
+  }
+}

@@ -1,0 +1,3 @@
+.st-box { flex: none; border-radius: 22rpx; background: #edf0ea; display: flex; align-items: center; justify-content: center; }
+.st-plain { background: transparent; }
+.st-img { width: 74%; height: 74%; display: block; }

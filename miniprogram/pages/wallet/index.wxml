@@ -1,0 +1,43 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+<empty wx:if="{{!me}}" title="这里是住客的卡包" desc="切换到住客身份后查看" />
+<view wx:else class="page">
+  <view class="between top">
+    <view><view class="sub">{{me.level?me.levelName+' · 住宿'+me.zhe:'尚未入会'}}</view><view class="num bal">{{me.balance}}</view><view class="sub num">{{me.points}} 积分，100 分抵 1 元</view></view>
+    <view wx:if="{{!me.level}}" class="btn sm" hover-class="press" bindtap="join">免费办卡</view>
+    <view wx:elif="{{demo}}" class="btn sm soft" hover-class="press" bindtap="recharge">充值</view>
+  </view>
+  <view class="lv"><view wx:for="{{levels}}" wx:key="name" class="lv-i {{item.on?'on':''}}"><view class="lv-b" /><view class="b">{{item.name}} {{item.zhe}}</view><view class="s mute">{{item.need}}</view></view></view>
+  <view wx:if="{{me.level&&!demo}}" class="sub mt16">充值和购买预售券请到前台办理。</view>
+  <view class="mt32"><seg items="{{segs}}" value="{{seg}}" bind:change="pick" /></view>
+
+  <block wx:if="{{seg==='ticket'}}">
+    <block wx:if="{{claim.length&&me.level}}">
+      <view class="grp">可以领</view>
+      <view wx:for="{{claim}}" wx:key="id" class="tk"><text class="num fc">{{item.face}}</text><view class="grow"><view class="b">{{item.name}}</view><view class="sub">{{item.info}}</view></view><view class="btn sm" hover-class="press" data-id="{{item.id}}" bindtap="claim">领取</view></view>
+    </block>
+    <view class="grp">优惠券</view>
+    <view wx:for="{{coupons}}" wx:key="id" class="tk {{item.dead?'dead':''}}" data-id="{{item.order}}" bindtap="open"><text class="num fc">{{item.face}}</text><view class="grow"><view class="b">{{item.name}}</view><view class="sub">{{item.info}}</view></view><text class="s mute">{{item.dead||'付款时选用'}}</text></view>
+    <view wx:if="{{!coupons.length}}" class="sub nt">{{me.level?'还没有券':'办卡后就能领券'}}</view>
+    <view class="grp between"><text>房费预售券</text><view wx:if="{{demo}}" class="link lk" bindtap="voucher">买一张</view></view>
+    <view wx:for="{{vouchers}}" wx:key="id" class="tk {{item.dead?'dead':''}}" data-id="{{item.order}}" bindtap="open"><text class="num fc">{{item.face}}</text><view class="grow"><view class="b num">{{item.code}}</view><view class="sub">{{item.info}}，每单一张</view></view><text class="s mute">{{item.dead||'订房时选用'}}</text></view>
+    <view wx:if="{{!vouchers.length}}" class="sub nt">想来、还没定日子，可以先备好房费</view>
+  </block>
+
+  <block wx:elif="{{seg==='ledger'}}">
+    <view wx:for="{{entries}}" wx:key="id" class="tk"><view class="grow"><view>{{item.name}}</view><view class="sub num">{{item.at}}</view></view><view class="right num {{item.up?'wood':''}}"><view wx:if="{{item.amount}}">{{item.amount}}</view><view wx:if="{{item.points}}">{{item.points}}</view></view></view>
+    <empty wx:if="{{!entries.length}}" title="还没有明细" desc="充值、消费和积分会记在这里" />
+  </block>
+
+  <block wx:else>
+    <view wx:if="{{dist}}" class="inv">
+      <view class="sub">我的邀请码，点一下复制</view><view class="num code" bindtap="copy">{{dist.code}}</view>
+      <view class="row mt24"><view class="grow"><view class="num iv">{{dist.visits}}</view><view class="sub">位朋友</view></view><view class="grow"><view class="num iv">{{dist.sales}}</view><view class="sub">带来成交</view></view><view class="grow"><view class="num iv">{{dist.commission}}</view><view class="sub">累计佣金</view></view></view>
+      <view class="sub mt16">佣金为成交额的 5%，目前只记账，兑付请联系前台。</view>
+      <view wx:for="{{comms}}" wx:key="id" class="kv"><text class="k num">{{item.at}}</text><text class="v num wood">+{{item.amount}}</text></view>
+    </view>
+    <view wx:else class="inv"><view class="song h1">把山里的清静分给朋友</view><view class="sub mt8">朋友填了您的邀请码，订房或买预售券后，为您记 5% 佣金。</view><view class="btn mt32" hover-class="press" bindtap="{{me.level?'apply':'join'}}">{{me.level?'开通邀请码':'先办会员卡'}}</view></view>
+    <view class="panel mt24"><view class="li" bindtap="{{referred?'noop':'refer'}}"><text class="grow">我是朋友推荐来的</text><text class="sub">{{referred?'已绑定':'填邀请码'}}</text></view></view>
+  </block>
+</view>
+</pg>
+<ui-sheet id="sheet" />

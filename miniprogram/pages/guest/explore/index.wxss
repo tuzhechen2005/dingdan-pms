@@ -1,0 +1,10 @@
+.eat { padding: 12rpx 0 36rpx; border-bottom: 1rpx solid #c9d0c8; }
+.eat-t { font-size: 48rpx; line-height: 1.4; }
+.ttl { font-size: 38rpx; }
+.mi { padding: 26rpx 0; border-top: 1rpx solid var(--line); }
+.mi-h { display: flex; align-items: baseline; }
+.mi-n { font-size: 31rpx; font-weight: 600; }
+.mi-p { font-size: 31rpx; }
+.ld { flex: 1; min-width: 24rpx; margin: 0 12rpx; border-bottom: 2rpx dotted #b4beb8; }
+.mi-d { margin-top: 6rpx; }
+.mi.out { opacity: .55; }

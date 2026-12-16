@@ -1,0 +1,50 @@
+{
+  "pages": [
+    "pages/staff/index",
+    "pages/guest/index",
+    "pages/booking/index",
+    "pages/order/index",
+    "pages/cashier/index",
+    "pages/pos/index",
+    "pages/scan/index",
+    "pages/codes/index",
+    "pages/housekeeping/index",
+    "pages/rates/index",
+    "pages/breakfast/index",
+    "pages/owners/index",
+    "pages/audit/index",
+    "pages/products/index",
+    "pages/stock/index",
+    "pages/verify/index",
+    "pages/reports/index",
+    "pages/members/index",
+    "pages/member/index",
+    "pages/companies/index",
+    "pages/distribution/index",
+    "pages/logs/index",
+    "pages/settings/index",
+    "pages/rooms/index",
+    "pages/channels/index",
+    "pages/wallet/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F3F4F0",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "栖湖山居",
+    "backgroundColor": "#F3F4F0",
+    "backgroundTextStyle": "dark"
+  },
+  "usingComponents": {
+    "icon": "/components/icon/index",
+    "pg": "/components/pg/index",
+    "seg": "/components/seg/index",
+    "empty": "/components/empty/index",
+    "ui-sheet": "/components/ui-sheet/index",
+    "scene": "/components/scene/index",
+    "still": "/components/still/index",
+    "date-range": "/components/date-range/index"
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

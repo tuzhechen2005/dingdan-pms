@@ -1,0 +1,55 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+<empty wx:if="{{!o}}" title="找不到这笔订单" desc="返回上一页重新选择" />
+<view wx:elif="{{done}}" class="page">
+  <view class="slip ok">
+    <view class="ok-i"><icon name="check" size="{{52}}" color="#ffffff" w="{{2}}" /></view>
+    <view class="sub">{{done.credit?'已签单挂账':guest?'付款已记录':'收款已记账'}}</view>
+    <view class="num ok-m">{{done.points?done.points+' 积分':done.due}}</view>
+    <view class="cut" />
+    <view class="kv w"><text class="k">项目</text><text class="v">{{o.title}}</text></view>
+    <view wx:if="{{o.who}}" class="kv w"><text class="k">客人</text><text class="v">{{o.who}}</text></view>
+    <view class="kv w"><text class="k">方式</text><text class="v">{{done.method}}</text></view>
+    <view wx:if="{{done.sim}}" class="s mute mt16">模拟收款，没有真实资金到账</view>
+  </view>
+  <view class="ok-b"><view class="btn" hover-class="press" bindtap="toOrder">{{done.stay&&!guest&&done.status==='active'?'去办退房':done.hasCode&&guest?'查看到店凭证':'查看订单'}}</view><view class="btn ghost" hover-class="press" bindtap="home">回到首页</view></view>
+</view>
+<view wx:elif="{{pend}}" class="page">
+  <view class="slip ok">
+    <view class="sub">{{pend.name}} · 等待付款</view>
+    <view class="num ok-m">{{pend.due}}</view>
+    <block wx:if="{{code}}"><view class="cut" /><image src="{{code}}" class="code" /><view class="sub">请客人用支付宝扫一扫</view></block>
+    <view wx:else class="sub mt8">{{o.title}}，{{pend.at}} 发起</view>
+  </view>
+  <view class="sub mt24">到账以支付平台确认为准。付款未完成前，这笔订单不能修改或取消。</view>
+  <view class="ok-b">
+    <view wx:if="{{pend.can&&!code}}" class="btn pay {{paying?'off':''}}" hover-class="press" bindtap="resume">{{paying?'正在连接…':guest?'继续付款':'出示收款码'}}</view>
+    <view class="btn ghost" hover-class="press" bindtap="check">{{checking?'正在查询…':'查询支付结果'}}</view>
+  </view>
+</view>
+<block wx:else>
+<view class="page page-bar">
+  <view class="slip">
+    <view class="sub clip">{{o.kind}} · {{o.title}}</view>
+    <view class="num am">{{q?q.due:o.total}}</view>
+    <view class="cut" />
+    <view class="between s"><text class="ink2">{{o.who||'散客'}}</text><text wx:if="{{q&&q.off}}" class="num wood">原 {{o.total}}，减 {{q.off}}</text><text wx:elif="{{q&&q.points}}" class="num wood">需 {{q.points}} 积分</text><text wx:else class="mute">{{o.payText}}</text></view>
+  </view>
+  <view wx:if="{{!o.unpaid}}" class="notice mt24">这笔订单现在是“{{o.payText}}”，不需要再付款。</view>
+  <view wx:elif="{{offline}}" class="notice mt24">请到前台付款，店员确认收到后会更新这笔订单。</view>
+  <block wx:else>
+    <view class="sec"><view class="sec-h"><text class="sec-t">{{guest?'付款方式':'收款方式'}}</text></view>
+    <view class="panel">
+      <block wx:for="{{list}}" wx:key="id">
+        <view class="li" data-v="{{item.id}}" bindtap="pick" aria-role="radio" aria-checked="{{method===item.id}}"><view class="ico {{method===item.id?'sel':''}}"><icon name="{{item.icon}}" size="{{38}}" color="{{method===item.id?'#ffffff':'#2b4a40'}}" /></view><view class="grow"><view class="{{method===item.id?'b':''}}">{{item.name}}</view><view class="sub num">{{item.desc}}</view></view><view class="rd {{method===item.id?'on':''}}"><icon wx:if="{{method===item.id}}" name="check" size="{{26}}" color="#ffffff" w="{{2.4}}" /></view></view>
+        <view wx:if="{{item.id==='credit'&&method==='credit'}}" class="chips co"><view wx:for="{{companies}}" wx:for-item="c" wx:key="id" class="chip {{companyId===c.id?'on':''}}" data-v="{{c.id}}" bindtap="pickCo">{{c.name}}，可签 {{c.left}}</view><text wx:if="{{!companies.length}}" class="sub">还没有企业客户，先到“店务 - 企业客户”添加</text></view>
+      </block>
+    </view></view>
+    <view wx:if="{{coupons.length&&method!=='credit'}}" class="sec">
+      <view class="sec-h"><text class="sec-t">优惠券</text><text class="sub">每单一张</text></view>
+      <view class="panel"><view wx:for="{{coupons}}" wx:key="id" class="li {{item.off?'no':''}}" data-v="{{item.id}}" data-off="{{item.off}}" bindtap="pickCoupon"><text class="num cf">{{item.face}}</text><view class="grow"><view>{{item.name}}</view><view class="sub num">{{item.off?'未到门槛，':''}}{{item.why}}</view></view><view wx:if="{{!item.off}}" class="rd {{couponId===item.id?'on':''}}"><icon wx:if="{{couponId===item.id}}" name="check" size="{{26}}" color="#ffffff" w="{{2.4}}" /></view></view></view>
+    </view>
+  </block>
+</view>
+<view wx:if="{{o.unpaid&&!offline}}" class="bar"><view class="grow"><text wx:if="{{qerr}}" class="due s">{{qerr}}</text><text wx:else class="num am2">{{q?q.due:'…'}}</text></view><view class="btn {{method==='credit'?'':'pay'}} {{q&&!busy&&!qerr&&!paying?'':'off'}}" hover-class="press" bindtap="submit">{{paying?'请稍候…':method==='credit'?'确认签单':guest?'确认付款':method==='cash'?'确认已收现金':'确认收款'}}</view></view>
+</block>
+</pg>

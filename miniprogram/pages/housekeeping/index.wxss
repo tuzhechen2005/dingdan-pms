@@ -1,0 +1,8 @@
+.flow { display: flex; padding: 24rpx 0 8rpx; }
+.fl { flex: 1; padding-left: 28rpx; border-left: 1rpx solid #c5ccc5; }
+.fl:first-child { border-left: 0; padding-left: 0; }
+.fn { font-size: 64rpx; line-height: 1.1; }
+.no { width: 104rpx; font-size: 38rpx; flex: none; }
+.tm { display: flex; align-items: center; min-height: 80rpx; border-top: 1rpx solid var(--line); }
+.tm:first-child { border-top: 0; }
+.tc { width: 108rpx; text-align: right; }

@@ -1,0 +1,5 @@
+.hd { padding: 28rpx 0 16rpx; gap: 24rpx; }
+.sum { font-size: 56rpx; line-height: 1.25; }
+.rw { display: flex; align-items: center; gap: 24rpx; padding: 26rpx 0; border-bottom: 1rpx solid var(--line); }
+.rw.dead { opacity: .55; }
+.fc { font-size: 42rpx; min-width: 132rpx; color: var(--due); }

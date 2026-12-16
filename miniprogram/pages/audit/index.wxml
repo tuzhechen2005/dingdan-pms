@@ -1,0 +1,27 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+  <empty wx:if="{{guest}}" title="这里是员工工作区" desc="请在设置中切换到员工身份" />
+  <view wx:else class="page page-bar">
+    <view class="song h1" style="padding-top:16rpx">{{todo?todo+' 个营业日待审':'近期账目都已审完'}}</view>
+    <view class="sub">每格代表一个业态，从左到右：住宿、餐饮、商超、娱乐、场地、套餐</view>
+    <view class="panel mt32">
+      <view wx:for="{{days}}" wx:key="d" class="day">
+        <view class="row g24 dh" hover-class="press" data-d="{{item.d}}" bindtap="toggle">
+          <view class="dt"><view class="num">{{item.name}}</view><view class="s mute">{{item.wk}}</view></view>
+          <view class="row g8 grow"><view wx:for="{{item.cells}}" wx:for-item="c" wx:key="index" class="cell {{c?'on':''}}" /></view>
+          <view class="right"><view wx:if="{{item.n}}" class="num">{{item.sales}}</view><view class="s {{item.due?'due':'mute'}}">{{item.n===6?'已审':item.due?'待审':item.n?'已审 '+item.n+' 项':'无流水'}}</view></view>
+        </view>
+        <view wx:if="{{open===item.d}}" class="dd">
+          <block wx:if="{{item.rows.length}}">
+            <view class="gr s mute"><text>业态</text><text>单数</text><text>下单额</text><text>实收</text></view>
+            <view wx:for="{{item.rows}}" wx:for-item="r" wx:key="kind" class="gr"><text>{{r.kind}}</text><text class="num">{{r.orders}}</text><text class="num">{{r.sales}}</text><text class="num">{{r.paid}}</text></view>
+            <view class="gr b"><text>合计</text><text /><text class="num">{{item.sales}}</text><text class="num">{{item.paid}}</text></view>
+          </block>
+          <view wx:if="{{item.n<6}}" class="btn sm soft mt16" hover-class="press" data-d="{{item.d}}" bindtap="run">审这一天</view>
+        </view>
+      </view>
+    </view>
+    <view class="row" style="justify-content:center"><view class="link" hover-class="press" bindtap="more">查看更早</view></view>
+    <view class="bar"><view class="btn grow" hover-class="press" bindtap="run">按日期夜审</view></view>
+  </view>
+</pg>
+<ui-sheet id="sheet" />

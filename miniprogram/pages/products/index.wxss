@@ -1,0 +1,3 @@
+.pn { font-size: 30rpx; font-weight: 500; }
+.out { opacity: .5; }
+.sw { flex: none; width: 120rpx; display: flex; flex-direction: column; align-items: center; gap: 6rpx; }

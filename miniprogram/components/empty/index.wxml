@@ -1,0 +1,5 @@
+<view class="em">
+  <view class="song em-t">{{title}}</view>
+  <view wx:if="{{desc}}" class="sub">{{desc}}</view>
+  <view wx:if="{{action}}" class="btn sm ghost mt24" hover-class="press" bindtap="tap">{{action}}</view>
+</view>

@@ -1,0 +1,51 @@
+<block wx:if="{{load==='ok'}}">
+<view class="deep">
+  <view class="deep-bg"><scene kind="band" light="forest" h="{{view==='day'?420:300}}" /></view>
+  <view class="deep-in pad">
+    <view class="between dt">
+      <view class="ar" data-n="-1" bindtap="move" aria-role="button" aria-label="往前"><icon name="left" size="{{36}}" color="#eef1ea" /></view>
+      <picker mode="date" value="{{date}}" bindchange="pickDate" class="grow"><view class="dt-c"><text class="dt-d">{{dateText}}</text><text class="sub">{{weekText}}<block wx:if="{{relText}}"> · {{relText}}</block></text></view></picker>
+      <view wx:if="{{date!==today}}" class="today" bindtap="toToday">回今天</view>
+      <view class="ar" data-n="1" bindtap="move" aria-role="button" aria-label="往后"><icon name="right" size="{{36}}" color="#eef1ea" /></view>
+    </view>
+    <view wx:if="{{view==='day'}}" class="stats">
+      <view wx:for="{{stats}}" wx:key="id" class="st {{stat===item.id?'on':''}} {{item.n?'':'z'}}" data-v="{{item.id}}" bindtap="pickStat"><text class="num st-n">{{item.n}}</text><text class="st-k">{{item.name}}</text></view>
+    </view>
+    <view class="between hd"><seg inverse items="{{views}}" value="{{view}}" data-k="view" bind:change="views_" /><view class="btn sm nb" hover-class="press" bindtap="book"><icon name="plus" size="{{28}}" color="#22392f" w="{{2}}" />新建预订</view></view>
+  </view>
+</view>
+<scroll-view scroll-x class="chips-x types" enhanced show-scrollbar="{{false}}">
+  <view class="chip {{type===''?'on':''}}" data-v="" bindtap="pickType">全部房型</view><view wx:for="{{types}}" wx:key="*this" class="chip {{type===item?'on':''}}" data-v="{{item}}" bindtap="pickType">{{item}}</view>
+</scroll-view>
+
+<view wx:if="{{view==='day'}}" class="pad">
+  <view wx:for="{{buildings}}" wx:for-item="b" wx:key="name" class="bd">
+    <view class="row g16 bd-h"><view class="bd-p"><scene kind="{{b.scene}}" light="day" h="{{64}}" w="{{300}}" /></view><text class="song bd-n grow">{{b.name}}</text><text class="sub num">可售 {{b.free}} / {{b.all}}</text></view>
+    <view class="tiles">
+      <view wx:for="{{b.rooms}}" wx:key="id" class="tile {{item.st}}" hover-class="press" data-id="{{item.id}}" bindtap="openRoom">
+        <view class="between"><text class="num t-no">{{item.name}}</text><text class="t-st">{{item.stText}}</text></view>
+        <view class="t-g clip">{{item.guest||item.type}}</view>
+        <view class="between t-b"><text class="num">{{item.sub}}</text><view wx:if="{{item.owe}}" class="owe" aria-label="待付款">欠</view></view>
+      </view>
+    </view>
+  </view>
+  <empty wx:if="{{!buildings.length}}" title="没有符合条件的房间" desc="换一个日期，或清除筛选" action="清除筛选" bind:action="clear" />
+</view>
+
+<view wx:else class="cal">
+  <view class="c-l"><view class="c-h c-h0 s mute">房号</view><view wx:for="{{rows}}" wx:key="id" class="c-r0" data-id="{{item.id}}" bindtap="openRoom"><text class="num c-no">{{item.name}}</text><text class="c-ty {{item.dirty?'dirty':''}}">{{item.off?item.offText:item.dirty?'待洁':item.type}}</text></view></view>
+  <scroll-view scroll-x class="c-x" enhanced show-scrollbar="{{false}}">
+    <view style="width:{{cw*span}}rpx">
+      <view class="row">
+        <view wx:for="{{days}}" wx:key="d" class="c-h {{item.we?'we':''}} {{item.td?'td':''}}" style="width:{{cw}}rpx"><text class="c-w">{{item.m||item.w}}</text><text class="num c-n">{{item.n}}</text><text class="c-f num">剩{{item.left}}</text></view>
+      </view>
+      <view wx:for="{{rows}}" wx:for-item="r" wx:key="id" class="c-r {{r.off?'off':''}}">
+        <view wx:for="{{r.cells}}" wx:key="d" class="c-c num {{item.we?'we':''}}" style="width:{{cw}}rpx" data-room="{{r.id}}" data-d="{{item.d}}" bindtap="openCell">{{r.off?'':item.p}}</view>
+        <view wx:for="{{r.bars}}" wx:for-item="b" wx:key="id" class="cb {{b.st}} {{b.cut?'cut':''}}" style="left:{{b.left}}rpx;width:{{b.width}}rpx" data-id="{{b.id}}" catchtap="openOrder"><text class="clip grow">{{b.name}}</text><view wx:if="{{b.owe}}" class="dot" /></view>
+      </view>
+    </view>
+  </scroll-view>
+</view>
+<view wx:if="{{view==='cal'}}" class="lg row g24 pad s mute"><view class="row g8"><view class="lg-i reserved" />预订</view><view class="row g8"><view class="lg-i active" />在住</view><view class="row g8"><view class="dot" />待付款</view><text>点空格直接预订</text></view>
+</block>
+<ui-sheet id="sheet" />

@@ -1,0 +1,69 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+<empty wx:if="{{!o}}" title="这笔订单不在当前账号下" desc="可能已切换身份，返回订单列表看看" />
+<view wx:else class="page {{bar?'page-bar':''}}">
+  <view wx:if="{{fresh}}" class="notice fr">{{guest?'房间已经为你留好。付款后前台会更快为你办理入住。':'预订已建好，房态已占用。'}}</view>
+  <view class="top-l">
+    <view class="between"><text class="sub">{{o.kindText}}<block wx:if="{{o.group}}"> · {{o.group}}</block><block wx:if="{{building}}"> · {{building}}包栋</block></text><text class="tag {{o.status}}">{{o.statusText}}</text></view>
+    <block wx:if="{{isStay}}">
+      <view class="rn"><text wx:for="{{rooms}}" wx:key="*this" class="num rn-i">{{item}}</text></view>
+      <view class="sub">{{roomTypes}}</view>
+      <view class="dates">
+        <view><view class="sub">入住 {{in2}}</view><view class="dd">{{in1}}</view></view><view class="nn num">{{nights}} 晚</view><view class="right"><view class="sub">离店 {{out2}}</view><view class="dd">{{out1}}</view></view>
+      </view>
+      <view class="marks" wx:if="{{o.status!=='cancelled'}}"><view wx:for="{{marks}}" wx:key="k" class="mk {{item.on?'on':''}}"><view class="mk-l" /><text>{{item.k}}</text><text class="num s mute">{{item.t||'—'}}</text></view></view>
+    </block>
+    <block wx:else>
+      <view class="tt">{{o.title}}</view>
+      <view class="sub num"><block wx:if="{{o.table}}">{{o.table}} 桌 · </block>{{when||o.created}}<block wx:if="{{o.source}}"> · {{o.source}}</block></view>
+    </block>
+  </view>
+
+  <view wx:if="{{dirty.length}}" class="notice warn mt24"><view class="grow">下列房间还不能入住，处理好再办理：<view class="chips mt16"><view wx:for="{{dirty}}" wx:key="id" class="chip num" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="openRoom">{{item.name}} {{item.st}}</view></view></view></view>
+
+  <view wx:if="{{code&&guest}}" class="code">
+    <image src="{{codeSrc}}" class="qr" /><view class="num cd">{{codeA}} {{codeB}}</view><view class="sub">到店出示，由店员核销</view>
+  </view>
+  <view wx:if="{{parent}}" class="notice mt24" data-id="{{parent.id}}" bindtap="open"><text class="grow">已挂入 {{parent.t}}，离店时一起结</text><icon name="right" size="{{28}}" color="#55625c" /></view>
+
+  <view class="sec">
+    <view class="sec-h"><text class="sec-t">账单</text><text class="s {{o.due?'due':'mute'}}">{{o.payText}}</text></view>
+    <view class="panel-p">
+      <block wx:if="{{isStay}}">
+        <view wx:for="{{lines}}" wx:key="id" class="kv"><text class="k">{{item.name}}</text><view class="v num"><text wx:if="{{item.origin}}" class="mute strike s">{{item.origin}} </text>{{item.total}}</view></view>
+        <view wx:if="{{voucherOff}}" class="kv"><text class="k">预售券</text><text class="v num wood">-{{voucherOff}}</text></view>
+        <block wx:if="{{kids.length}}"><view class="hr" /><view wx:for="{{kids}}" wx:key="id" class="kv" data-id="{{item.id}}" bindtap="open"><view class="grow"><view class="clip">{{item.title}}</view><view class="s mute num">{{item.sub}}</view></view><text class="v num">{{item.total}}</text></view></block>
+      </block>
+      <block wx:else><view wx:for="{{items}}" wx:key="n" class="kv"><view class="grow"><view class="row g8 wrap"><text>{{item.name}}</text><text wx:for="{{item.tags}}" wx:for-item="t" wx:key="*this" class="tag ochre">{{t}}</text></view><view class="s mute num">{{item.priceText}} × {{item.qty}}</view></view><text class="v num">{{item.amountText}}</text></view></block>
+      <view wx:if="{{discount}}" class="kv"><text class="k">整单折扣</text><text class="v">{{discount}}</text></view>
+      <view class="hr" />
+      <view class="kv"><text class="k">合计</text><text class="v num tot">{{o.total}}</text></view>
+      <view wx:if="{{off}}" class="kv"><text class="k">结算减免</text><text class="v num wood">-{{off}}</text></view>
+      <view wx:for="{{pays}}" wx:key="id" class="kv"><text class="k">{{item.text}}<block wx:if="{{item.sim}}">（模拟）</block> <text class="num s">{{item.at}}</text></text><text class="v num">{{item.amount}}</text></view>
+      <view wx:if="{{o.pay==='credit'}}" class="kv"><text class="k">企业签单</text><text class="v">{{company}}</text></view>
+    </view>
+  </view>
+
+  <view class="sec">
+    <view class="sec-h"><text class="sec-t">{{isStay?'入住信息':'订单信息'}}</text></view>
+    <view class="panel-p">
+      <view wx:if="{{o.guest}}" class="kv"><text class="k">联系人</text><text class="v">{{o.guest}}</text></view>
+      <view wx:if="{{o.phone}}" class="kv" bindtap="{{guest?'':'call'}}"><text class="k">电话</text><text class="v num {{guest?'':'wood'}}">{{o.phone}}</text></view>
+      <view wx:if="{{isStay}}" class="kv"><text class="k">早餐</text><text class="v">{{breakfast?'每日 '+breakfast+' 份':'不含'}}<block wx:if="{{breakfast&&!guest&&o.status==='active'}}">，今日已用 {{bfToday}}</block></text></view>
+      <view wx:if="{{company&&o.pay!=='credit'}}" class="kv"><text class="k">协议企业</text><text class="v">{{company}}</text></view>
+      <view class="kv"><text class="k">渠道</text><text class="v">{{o.channel}}</text></view>
+      <view wx:if="{{o.note}}" class="kv"><text class="k">备注</text><text class="v">{{o.note}}</text></view>
+      <view wx:if="{{verified}}" class="kv"><text class="k">核销时间</text><text class="v num">{{verified}}</text></view>
+      <view class="kv"><text class="k">下单时间</text><text class="v num">{{o.created}}</text></view>
+      <view class="kv" bindtap="copy"><text class="k">订单号</text><text class="v num">{{o.no}} 复制</text></view>
+    </view>
+  </view>
+
+  <view wx:if="{{more.length}}" class="acts"><view wx:for="{{more}}" wx:key="id" class="btn sm {{item.d?'dan':'soft'}}" hover-class="press" data-id="{{item.id}}" bindtap="run">{{item.t}}</view></view>
+</view>
+<view wx:if="{{o&&bar}}" class="bar">
+  <view class="grow"><block wx:if="{{o.due}}"><view class="s mute">{{guest?'应付':'待收'}}</view><view class="num bar-m">{{o.dueText}}</view></block><view wx:else class="sub">{{o.payText}}</view></view>
+  <view wx:if="{{o.due}}" class="btn {{main?'ghost':'pay'}}" hover-class="press" bindtap="pay">{{o.paying?'查看支付':guest?'去付款':'收款'}}</view>
+  <view wx:if="{{main}}" class="btn" hover-class="press" data-id="{{main.id}}" bindtap="run">{{main.t}}</view>
+</view>
+</pg>
+<ui-sheet id="sheet" />

@@ -1,0 +1,14 @@
+.dim { opacity: .5; transition: opacity .2s; }
+.big { font-size: 84rpx; line-height: 1.25; letter-spacing: -1rpx; }
+.ink { color: var(--ink); }
+.fig { display: flex; gap: 16rpx; margin-top: 20rpx; padding-top: 24rpx; border-top: 1rpx solid #c9d0c8; }
+.fig-n { font-size: 38rpx; line-height: 1.3; }
+.ch { display: flex; gap: 6rpx; }
+.ch-c { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.ch-a { width: 100%; height: 240rpx; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1rpx solid #c9d0c8; }
+.ch-b { width: 100%; max-width: 48rpx; background: #a9bbb1; border-radius: 4rpx 4rpx 0 0; }
+.ch-b.on { background: var(--wood); }
+.ch-x { font-size: 20rpx; color: var(--ink3); height: 32rpx; line-height: 32rpx; white-space: nowrap; }
+.sh { padding: 16rpx 0; }
+.sh-l { height: 6rpx; background: #e1e5df; margin-top: 10rpx; border-radius: 3rpx; overflow: hidden; }
+.sh-i { height: 100%; background: var(--wood); }

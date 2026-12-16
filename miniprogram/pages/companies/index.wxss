@@ -1,0 +1,8 @@
+.sum { font-size: 64rpx; line-height: 1.25; }
+.co { margin-top: 32rpx; padding-top: 24rpx; border-top: 1rpx solid #c9d0c8; }
+.mt { height: 10rpx; border-radius: 5rpx; background: #dbe0d9; margin: 24rpx 0 12rpx; overflow: hidden; }
+.mt-i { height: 100%; background: var(--wood); }
+.mt-i.hot { background: var(--due); }
+.ba { margin-top: 20rpx; }
+.op { height: 88rpx; margin-top: 12rpx; color: var(--ink2); font-size: 26rpx; border-top: 1rpx solid var(--line); }
+.cr { display: flex; align-items: center; gap: 20rpx; padding: 20rpx 0; border-top: 1rpx solid var(--line); }

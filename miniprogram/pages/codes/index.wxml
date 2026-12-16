@@ -1,0 +1,21 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+  <empty wx:if="{{guest}}" title="这里是员工工作区" desc="请在设置中切换到员工身份" />
+  <view wx:else class="page page-bar">
+    <seg items="{{tabs}}" value="{{source}}" data-k="source" bind:change="set" />
+    <view wx:if="{{source==='table'}}" class="mt24">
+      <view class="row g24"><text class="ink2">桌号</text><input class="num ti" value="{{table}}" maxlength="20" placeholder="例如 A01" placeholder-class="ph" bindinput="input" /></view>
+      <scroll-view scroll-x class="chips-x mt16" enhanced show-scrollbar="{{false}}"><view wx:for="{{tables}}" wx:key="*this" class="chip num {{item===table?'on':''}}" data-v="{{item}}" bindtap="pick">{{item}}</view></scroll-view>
+    </view>
+    <view class="card">
+      <view class="song cs">{{store}}</view>
+      <image wx:if="{{ready}}" class="qr" src="{{src}}" />
+      <view wx:else class="qr row" style="justify-content:center"><text class="sub">填写桌号后生成</text></view>
+      <view wx:if="{{source==='table'}}" class="num tn">{{table}}</view>
+      <view class="sub">{{caption}}</view>
+    </view>
+    <view class="ink2 mt24">{{desc}}</view>
+    <view class="sub mt8">请用本小程序内的扫一扫识别。对外张贴前，需在微信后台换成正式小程序码。</view>
+    <view wx:if="{{ready}}" class="bar"><view class="btn ghost" hover-class="press" bindtap="enter">进入看看</view><view class="btn grow" hover-class="press" bindtap="save">保存图片</view></view>
+  </view>
+</pg>
+<canvas type="2d" id="cv" class="cv" />

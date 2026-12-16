@@ -1,0 +1,3 @@
+<view class="seg {{inverse?'inv':''}}">
+  <view wx:for="{{items}}" wx:key="value" class="seg-i {{item.value===value?'on':''}}" data-v="{{item.value}}" bindtap="pick">{{item.label}}<text wx:if="{{item.n}}" class="num seg-n">{{item.n}}</text></view>
+</view>

@@ -1,0 +1,69 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+<view class="page page-bar">
+  <view wx:if="{{roomShut}}" class="notice warn" style="margin-bottom:20rpx">这间房的账已结清、签单或正在支付，不能再记消费。请返回另开一单。</view>
+  <view wx:elif="{{roomText}}" class="notice" style="margin-bottom:20rpx">记入 {{roomText}} 的房账，离店时一起结</view>
+  <view wx:elif="{{fixed}}" class="tbl"><view class="sub">您在</view><view class="num tbl-n">{{table}} 桌</view></view>
+  <scroll-view wx:if="{{kinds.length&&step==='menu'}}" scroll-x class="chips-x" enhanced show-scrollbar="{{false}}" style="margin-bottom:12rpx"><view wx:for="{{kinds}}" wx:key="value" class="chip {{kind===item.value?'on':''}}" data-v="{{item.value}}" bindtap="pickKind">{{item.label}}</view></scroll-view>
+
+  <block wx:if="{{service}}">
+    <block wx:if="{{p}}">
+      <view class="sv">
+        <view class="between top"><view class="grow"><view class="song sv-n">{{p.name}}</view><view class="sub">{{p.desc}}</view></view><view wx:if="{{!guest||list.length>1}}" class="link" bindtap="unpick">换一个</view></view>
+        <view wx:if="{{!guest}}" class="chips mt24"><view class="chip {{direct?'':'on'}}" data-v="{{0}}" bindtap="setDirect">预约</view><view class="chip {{direct?'on':''}}" data-v="{{1}}" bindtap="setDirect">现在就用</view></view>
+        <view class="panel mt24">
+          <block wx:if="{{!direct||guest}}">
+            <picker mode="date" value="{{date}}" start="{{today}}" data-k="date" bindchange="inputTop"><view class="field"><view class="k">日期</view><view class="grow">{{dateText}}</view><icon name="down" size="{{28}}" color="#8b9791" /></view></picker>
+            <picker wx:if="{{timed}}" mode="time" value="{{start}}" data-k="start" bindchange="inputTop"><view class="field"><view class="k">开始</view><view class="grow num">{{start}}<text wx:if="{{endText}}" class="mute"> 至 {{endText}}</text></view><icon name="down" size="{{28}}" color="#8b9791" /></view></picker>
+          </block>
+          <view wx:if="{{timed}}" class="field"><view class="k">时长</view><view class="grow num">{{minutes}} 分钟</view><view class="step"><view class="step-b" data-d="-30" bindtap="stepMin" aria-label="减三十分钟"><icon name="minus" size="{{28}}" color="#2b4a40" /></view><view style="width:16rpx" /><view class="step-b" data-d="30" bindtap="stepMin" aria-label="加三十分钟"><icon name="plus" size="{{28}}" color="#2b4a40" /></view></view></view>
+          <view wx:else class="field"><view class="k">数量</view><view class="grow" /><view class="step"><view class="step-b" data-d="-1" bindtap="stepQty" aria-label="减少"><icon name="minus" size="{{28}}" color="#2b4a40" /></view><view class="step-n">{{qty}}</view><view class="step-b" data-d="1" bindtap="stepQty" aria-label="增加"><icon name="plus" size="{{28}}" color="#2b4a40" /></view></view></view>
+        </view>
+        <view wx:if="{{timed}}" class="chips mt16"><view wx:for="{{durs}}" wx:key="m" class="chip {{minutes===item.m?'on':''}}" data-m="{{item.m}}" bindtap="setMin">{{item.t}}</view></view>
+        <view wx:if="{{timed&&!direct}}" class="tlw">
+          <view class="tl"><view wx:for="{{taken}}" wx:key="id" class="tl-t" style="left:{{item.l}}%;width:{{item.w}}%" /><view class="tl-m {{clash?'bad':''}}" style="left:{{mineL}}%;width:{{mineW}}%" /></view>
+          <view class="between num tl-x"><text>8:00</text><text>12:00</text><text>16:00</text><text>20:00</text><text>24:00</text></view>
+          <view class="s {{clash||over?'due':'mute'}}">{{over?'需在当天 24 点前结束':clash?'这段时间已有人预约，请往前或往后挪':guest?'时段以提交结果为准':taken.length?'灰色为已占用':'当天还没有预约'}}</view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="menu"><view wx:for="{{list}}" wx:key="id" class="mi {{item.out?'out':''}}" hover-class="press" data-id="{{item.id}}" data-out="{{item.out}}" bindtap="pickP"><view class="grow"><view class="mi-h"><text class="mi-n">{{item.name}}</text><view class="ld" /><text class="num mi-p">{{item.price}}</text><text class="s mute">/{{item.unit}}</text></view><view class="sub mi-d">{{item.desc}}</view></view><text wx:if="{{item.out}}" class="tag">停订</text><icon wx:else name="right" size="{{32}}" color="#8b9791" /></view></view>
+  </block>
+
+  <view wx:elif="{{step==='menu'}}" class="menu">
+    <view wx:for="{{list}}" wx:key="id" class="mi {{item.out?'out':''}}">
+      <view class="grow"><view class="mi-h"><text class="mi-n">{{item.name}}</text><view class="ld" /><text class="num mi-p">{{item.price}}</text><text class="s mute">/{{item.unit}}</text></view><view class="sub mi-d"><text wx:if="{{item.origin}}" class="strike num">{{item.origin}}</text><text wx:if="{{item.off}}" class="due"> {{item.off}} </text>{{item.desc}}<text wx:if="{{item.weighted&&!item.desc}}">按重量计价</text><text wx:if="{{item.low}}" class="due"> {{item.low}}</text></view></view>
+      <text wx:if="{{item.out}}" class="tag">{{item.outText}}</text>
+      <view wx:else class="step"><block wx:if="{{item.n}}"><view class="step-b" data-id="{{item.id}}" data-d="-1" bindtap="add" aria-label="减少"><icon name="minus" size="{{28}}" color="#2b4a40" /></view><view class="step-n">{{item.n}}</view></block><view class="step-b {{item.n?'':'solid'}}" data-id="{{item.id}}" data-d="1" bindtap="add" aria-label="加一份"><icon name="plus" size="{{28}}" color="{{item.n?'#2b4a40':'#ffffff'}}" w="{{2}}" /></view></view>
+    </view>
+  </view>
+
+  <block wx:else>
+    <view class="sec-h"><text class="sec-t">{{edit?'现有菜品':'已选'}}</text><view class="row g24"><view class="link" style="padding:0" bindtap="toMenu">{{edit?'加菜或换菜':'继续选'}}</view><view wx:if="{{!edit}}" class="link" style="padding:0;color:#6f7c76" bindtap="clear">清空</view></view></view>
+    <view class="panel"><view wx:for="{{lines}}" wx:key="key" class="li" hover-class="press" data-key="{{item.key}}" bindtap="editLine"><view class="grow"><view class="row g8 wrap"><text>{{item.name}}</text><text wx:for="{{item.tags}}" wx:for-item="t" wx:key="*this" class="tag ochre">{{t}}</text></view><view class="sub num">{{item.price}} × {{item.qty}}</view></view><text class="num">{{item.amount}}</text><icon name="edit" size="{{30}}" color="#8b9791" /></view></view>
+    <view wx:if="{{kind==='dining'&&!guest}}" class="panel mt24"><view class="field"><view class="k">整单折扣</view><input type="digit" value="{{zhe}}" placeholder="不打折" placeholder-class="ph" data-k="zhe" bindinput="inputTop" /><text class="mute">折</text></view></view>
+    <block wx:if="{{!edit}}">
+      <view wx:if="{{sources.length&&!fixed&&!roomText}}" class="sec"><view class="sec-h"><text class="sec-t">怎么用餐</text></view><view class="chips"><view wx:for="{{sources}}" wx:key="value" class="chip {{source===item.value?'on':''}}" data-v="{{item.value}}" bindtap="pickSource">{{item.label}}</view></view></view>
+      <view wx:if="{{kind==='package'&&!guest}}" class="chips mt32"><view class="chip {{direct?'':'on'}}" data-v="{{0}}" bindtap="setDirect">日后凭码使用</view><view class="chip {{direct?'on':''}}" data-v="{{1}}" bindtap="setDirect">现在就用</view></view>
+      <view class="panel mt24">
+        <view wx:if="{{source==='table'&&!fixed&&kind==='dining'}}" class="field"><view class="k">桌号</view><input value="{{table}}" placeholder="如 A01" placeholder-class="ph" data-k="table" bindinput="inputTop" maxlength="30" /></view>
+        <block wx:if="{{source==='reserve'&&kind==='dining'}}">
+          <picker mode="date" value="{{date}}" start="{{today}}" data-k="date" bindchange="inputTop"><view class="field"><view class="k">日期</view><view class="grow num">{{date}}</view><icon name="down" size="{{28}}" color="#8b9791" /></view></picker>
+          <picker mode="time" value="{{start}}" data-k="start" bindchange="inputTop"><view class="field"><view class="k">到店时间</view><view class="grow num">{{start}}</view><icon name="down" size="{{28}}" color="#8b9791" /></view></picker>
+        </block>
+        <view class="field"><view class="k">备注</view><input value="{{f.note}}" placeholder="{{kind==='dining'?'口味、忌口':'选填'}}" placeholder-class="ph" data-k="note" bindinput="input" maxlength="300" cursor-spacing="120" /></view>
+      </view>
+    </block>
+  </block>
+
+  <view wx:if="{{!edit&&!roomText&&((service&&p)||(!service&&step==='cart'))}}" class="sec">
+    <view class="sec-h"><text class="sec-t">联系人</text><view wx:if="{{!guest}}" class="link" style="padding:0" bindtap="pickCustomer">从客户里选</view></view>
+    <view class="panel"><view class="field"><view class="k">姓名</view><input value="{{f.guest}}" placeholder="选填" placeholder-class="ph" data-k="guest" bindinput="input" maxlength="50" cursor-spacing="120" /></view><view class="field"><view class="k">电话</view><input type="number" value="{{f.phone}}" placeholder="选填" placeholder-class="ph" data-k="phone" bindinput="input" maxlength="20" cursor-spacing="120" /></view></view>
+  </view>
+</view>
+<view wx:if="{{service?p:(count||edit)}}" class="bar">
+  <view class="grow"><view class="row base g16"><text class="num tot">{{total}}</text><text wx:if="{{sum}}" class="s mute strike num">{{sum}}</text></view><view class="s mute">{{edit?(diff==='¥0'?'金额不变':(diffUp?'比原来多 ':'比原来少 ')+diff):service?'预计金额':count+' 项'}}</view></view>
+  <view wx:if="{{!service&&step==='menu'}}" class="btn" hover-class="press" bindtap="toCart">选好了</view>
+  <view wx:else class="btn {{busy||clash||over||roomShut?'off':''}}" hover-class="press" bindtap="submit">{{busy?'正在提交…':edit?'保存修改':roomText?'记入房账':service?(direct&&!guest?'开始使用':'提交预约'):'下单'}}</view>
+</view>
+</pg>
+<ui-sheet id="sheet" />

@@ -1,0 +1,15 @@
+<view wx:if="{{tab!=='home'||solid||load!=='ok'}}" class="nav" style="padding-top:{{nav.top}}px;padding-right:{{nav.r}}px"><view class="nav-in" style="height:{{nav.h}}px"><text class="song nav-t">{{name||'栖湖山居'}}</text></view></view>
+<view wx:if="{{tab!=='home'||load!=='ok'}}" style="height:{{nav.top+nav.h+8}}px" />
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+  <view class="body">
+    <view wx:if="{{seen.home}}" hidden="{{tab!=='home'}}"><tab-home top="{{nav.top}}" bind:jump="jump" /></view>
+    <view wx:if="{{seen.stay}}" hidden="{{tab!=='stay'}}"><tab-stay dates="{{dates}}" /></view>
+    <view wx:if="{{seen.explore}}" hidden="{{tab!=='explore'}}"><tab-explore /></view>
+    <view wx:if="{{seen.me}}" hidden="{{tab!=='me'}}"><tab-me bind:jump="jump" /></view>
+  </view>
+</pg>
+<view class="tabs">
+  <view wx:for="{{tabs}}" wx:key="id" class="tab {{tab===item.id?'on':''}}" data-id="{{item.id}}" bindtap="tap" aria-role="tab" aria-selected="{{tab===item.id}}">
+    <icon name="{{item.icon}}" size="{{44}}" color="{{tab===item.id?'#2b4a40':'#7b8882'}}" w="{{tab===item.id?1.8:1.4}}" /><text>{{item.name}}</text>
+  </view>
+</view>

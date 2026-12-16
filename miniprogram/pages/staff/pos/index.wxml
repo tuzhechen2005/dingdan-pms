@@ -1,0 +1,24 @@
+<view wx:if="{{load==='ok'}}">
+<view class="deep main" hover-class="press" data-url="/pages/pos/index?kind={{main.kind}}" bindtap="go">
+  <view class="deep-bg"><scene kind="band" light="forest" h="{{300}}" /></view>
+  <view class="deep-in pad row g24"><view class="grow"><view class="song mn-t">{{main.name}}</view><view class="sub">{{main.desc}}</view><view class="mn-b">开始点单<icon name="right" size="{{26}}" color="#22392f" w="{{2}}" /></view></view><still name="{{main.pick}}" kind="dining" size="{{200}}" /></view>
+</view>
+<view class="pad">
+  <view class="grid">
+    <view wx:for="{{entry}}" wx:key="kind" class="gi" hover-class="press" data-url="/pages/pos/index?kind={{item.kind}}" bindtap="go"><still name="{{item.pick}}" kind="{{item.kind}}" size="{{96}}" /><view class="h2 mt16">{{item.name}}</view><view class="sub">{{item.desc}}</view><text class="num gi-n">{{item.n}}</text></view>
+  </view>
+  <view class="row g16 mt24">
+    <view class="btn soft grow" hover-class="press" data-url="/pages/verify/index" bindtap="go"><icon name="scan" size="{{36}}" color="#2b4a40" />核销</view>
+    <view class="btn soft grow" hover-class="press" data-url="/pages/codes/index" bindtap="go"><icon name="qr" size="{{34}}" color="#2b4a40" />点单码</view>
+  </view>
+  <view class="sec" wx:if="{{book.length}}">
+    <view class="sec-h"><text class="sec-t">今日预约</text><text class="sub num">{{book.length}}</text></view>
+    <view class="panel"><view wx:for="{{book}}" wx:key="id" class="li" hover-class="press" data-url="/pages/order/index?id={{item.id}}" bindtap="go"><text class="num h2 none" style="width:100rpx">{{item.start||'全天'}}</text><view class="grow"><view class="clip">{{item.title}}</view><view class="sub clip">{{item.guest||item.kindText}}</view></view><text class="s {{item.due?'due':'mute'}}">{{item.payText}}</text></view></view>
+  </view>
+  <view class="sec">
+    <view class="sec-h"><text class="sec-t">未结账单</text><text wx:if="{{openN}}" class="sub num">{{openN}} 单，共 {{openSum}}</text></view>
+    <view class="panel" wx:if="{{open.length}}"><view wx:for="{{open}}" wx:key="id" class="li" hover-class="press" data-url="/pages/order/index?id={{item.id}}" bindtap="go"><view class="grow"><view class="clip">{{item.title}}</view><view class="sub num clip">{{item.sub}}</view></view><text class="num due">{{item.total}}</text></view></view>
+    <empty wx:else title="账都结清了" desc="新开的单会出现在这里" />
+  </view>
+</view>
+</view>

@@ -1,0 +1,4 @@
+.in { display: flex; align-items: center; gap: 16rpx; margin-top: 16rpx; border-bottom: 2rpx solid var(--ink); padding-bottom: 16rpx; }
+.ci { flex: 1; min-width: 0; height: 96rpx; font-size: 56rpx; letter-spacing: 8rpx; }
+.cph { font-size: 36rpx; letter-spacing: 0; }
+.ic { width: 72rpx; height: 72rpx; display: flex; align-items: center; justify-content: center; }

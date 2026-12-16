@@ -1,0 +1,23 @@
+<view class="nav dk" style="padding-top:{{nav.top}}px;padding-right:{{nav.r}}px">
+  <view class="nav-in" style="height:{{nav.h}}px">
+    <text class="song nav-t">{{name||'栖湖山居'}}</text>
+    <text class="s num nav-d">{{day}}</text>
+    <view class="grow" />
+    <view class="nav-role" hover-class="press" bindtap="role"><icon name="swap" size="{{30}}" color="#eef1ea" /><text>员工</text></view>
+  </view>
+</view>
+<view class="nav-gap" style="height:{{nav.top+nav.h+8}}px" />
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+  <view class="body">
+    <view wx:if="{{seen.rooms}}" hidden="{{tab!=='rooms'}}"><tab-rooms /></view>
+    <view wx:if="{{seen.orders}}" hidden="{{tab!=='orders'}}"><tab-orders /></view>
+    <view wx:if="{{seen.pos}}" hidden="{{tab!=='pos'}}"><tab-pos /></view>
+    <view wx:if="{{seen.manage}}" hidden="{{tab!=='manage'}}"><tab-manage /></view>
+  </view>
+</pg>
+<view class="tabs">
+  <view wx:for="{{tabs}}" wx:key="id" class="tab {{tab===item.id?'on':''}}" data-id="{{item.id}}" bindtap="tap" aria-role="tab" aria-selected="{{tab===item.id}}">
+    <icon name="{{item.icon}}" size="{{44}}" color="{{tab===item.id?'#2b4a40':'#7b8882'}}" w="{{tab===item.id?1.8:1.4}}" />
+    <text>{{item.name}}</text>
+  </view>
+</view>

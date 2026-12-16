@@ -1,0 +1,48 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+  <empty wx:if="{{guest}}" title="这里是员工工作区" desc="请在设置中切换到员工身份" />
+  <view wx:else class="page">
+    <view class="flow">
+      <view class="fl"><view class="num fn {{wait.length?'due':''}}">{{wait.length}}</view><view class="sub">待派单</view></view>
+      <view class="fl"><view class="num fn">{{doing.length}}</view><view class="sub">打扫中</view></view>
+      <view class="fl"><view class="num fn">{{done.length}}</view><view class="sub">今日完成</view></view>
+    </view>
+
+    <view class="sec">
+      <view class="sec-h"><view class="sec-t">待派单</view><view wx:if="{{wait.length>1}}" class="link" hover-class="press" bindtap="assign">一起派</view></view>
+      <view wx:if="{{wait.length}}" class="panel">
+        <view wx:for="{{wait}}" wx:key="roomId" class="li">
+          <view class="num no">{{item.name}}</view>
+          <view class="grow"><view class="clip">{{item.desc}}</view><view wx:if="{{item.soon}}" class="s due">今天有客入住，请优先</view></view>
+          <view class="btn sm soft" hover-class="press" data-id="{{item.roomId}}" bindtap="assign">派单</view>
+        </view>
+      </view>
+      <view wx:else class="sub">没有等待派单的脏房。客人退房后，房间会自动出现在这里。</view>
+    </view>
+
+    <view wx:if="{{doing.length}}" class="sec">
+      <view class="sec-h"><view class="sec-t">打扫中</view></view>
+      <view class="panel">
+        <view wx:for="{{doing}}" wx:key="id" class="li">
+          <view class="num no">{{item.name}}</view>
+          <view class="grow"><view>{{item.who}}<text wx:if="{{item.soon}}" class="s due">　有客等待</text></view><view class="sub num">{{item.at}} 派单</view></view>
+          <view class="btn sm" hover-class="press" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="finish">完工</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="sec">
+      <view class="sec-h"><view class="sec-t">保洁员</view><view class="link" hover-class="press" bindtap="addCleaner">添加</view></view>
+      <view wx:if="{{team.length}}" class="panel">
+        <view class="tm s mute"><view class="grow">今日</view><view class="tc">派单</view><view class="tc">完成</view><view class="tc">待处理</view></view>
+        <view wx:for="{{team}}" wx:key="cleanerId" class="tm"><view class="grow clip">{{item.name}}</view><view class="tc num">{{item.assigned}}</view><view class="tc num">{{item.completed}}</view><view class="tc num {{item.pending?'due':''}}">{{item.pending}}</view></view>
+      </view>
+      <empty wx:else title="还没有保洁员" desc="添加后就能把脏房派出去" action="添加保洁员" bind:action="addCleaner" />
+    </view>
+
+    <view wx:if="{{done.length}}" class="sec">
+      <view class="sec-h"><view class="sec-t">今日完成</view></view>
+      <view class="panel"><view wx:for="{{done}}" wx:key="id" class="tm"><view class="num no">{{item.name}}</view><view class="grow">{{item.who}}</view><view class="num mute">{{item.at}}</view></view></view>
+    </view>
+  </view>
+</pg>
+<ui-sheet id="sheet" />

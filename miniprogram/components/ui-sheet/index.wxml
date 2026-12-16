@@ -1,0 +1,50 @@
+<view wx:if="{{on}}" class="mask {{up?'up':''}}" bindtap="close" catchtouchmove="noop">
+  <view class="sheet" catchtap="noop">
+    <view class="hd">
+      <view class="grow"><view class="h2">{{o.title}}</view><view wx:if="{{o.sub}}" class="sub">{{o.sub}}</view></view>
+      <view class="cl" bindtap="close" aria-role="button" aria-label="关闭"><icon name="x" size="{{36}}" color="#55625c" /></view>
+    </view>
+    <scroll-view scroll-y class="bd" enhanced show-scrollbar="{{false}}">
+      <view wx:if="{{o.message}}" class="msg">{{o.message}}</view>
+      <view wx:for="{{o.items}}" wx:key="index" class="it {{item.off?'off':''}}" hover-class="press" data-i="{{index}}" bindtap="pickItem">
+        <view class="grow"><view class="{{item.danger?'due':''}}">{{item.label}}</view><view wx:if="{{item.desc}}" class="sub">{{item.desc}}</view></view>
+        <icon name="{{item.on?'check':'right'}}" size="{{32}}" color="{{item.on?'#2b4a40':'#9ba6a0'}}" />
+      </view>
+      <block wx:for="{{fs}}" wx:key="k" wx:for-index="i">
+        <view wx:if="{{item.type==='chips'||item.type==='multi'}}" class="fb">
+          <view class="fk">{{item.label}}<text wx:if="{{item.hint}}" class="s mute"> {{item.hint}}</text></view>
+          <view class="chips"><view wx:for="{{item.opts}}" wx:for-item="x" wx:for-index="j" wx:key="value" class="chip {{x.on?'on':''}}" data-i="{{i}}" data-j="{{j}}" bindtap="onChip">{{x.label}}</view></view>
+        </view>
+        <view wx:elif="{{item.type==='area'}}" class="fb">
+          <view class="fk">{{item.label}}</view>
+          <textarea class="ta" value="{{item.val}}" placeholder="{{item.ph}}" placeholder-class="ph" maxlength="{{-1}}" data-k="{{item.k}}" bindinput="onInput" cursor-spacing="{{120}}" />
+        </view>
+        <view wx:else class="field">
+          <view class="k">{{item.label}}</view>
+          <picker wx:if="{{item.type==='pick'}}" class="grow" range="{{item.opts}}" range-key="label" value="{{item.i<0?0:item.i}}" data-i="{{i}}" bindchange="onPick">
+            <view class="pv between"><text class="{{item.text?'':'ph'}}">{{item.text||item.ph}}</text><icon name="down" size="{{28}}" color="#8b9791" /></view>
+          </picker>
+          <picker wx:elif="{{item.type==='date'||item.type==='time'}}" class="grow" mode="{{item.type}}" value="{{item.val}}" start="{{item.min||''}}" end="{{item.max||''}}" data-k="{{item.k}}" bindchange="onDate">
+            <view class="pv between"><text class="num {{item.val?'':'ph'}}">{{item.val||item.ph}}</text><icon name="down" size="{{28}}" color="#8b9791" /></view>
+          </picker>
+          <view wx:elif="{{item.type==='switch'}}" class="grow row" style="justify-content:flex-end"><switch checked="{{item.val}}" color="#2b4a40" data-k="{{item.k}}" bindchange="onSwitch" /></view>
+          <view wx:elif="{{item.type==='step'}}" class="grow row" style="justify-content:flex-end"><view class="step">
+            <view class="step-b" data-i="{{i}}" data-d="-1" bindtap="onStep"><icon name="minus" size="{{28}}" color="#2b4a40" /></view>
+            <view class="step-n">{{item.val}}</view>
+            <view class="step-b" data-i="{{i}}" data-d="1" bindtap="onStep"><icon name="plus" size="{{28}}" color="#2b4a40" /></view></view>
+          </view>
+          <block wx:else>
+            <input type="{{item.type==='number'?'digit':item.type==='int'?'number':item.type==='tel'?'number':'text'}}" value="{{item.val}}" placeholder="{{item.ph}}" placeholder-class="ph" data-k="{{item.k}}" bindinput="onInput" cursor-spacing="{{120}}" />
+            <text wx:if="{{item.unit}}" class="mute">{{item.unit}}</text>
+          </block>
+        </view>
+        <view wx:if="{{item.hint&&item.type!=='chips'&&item.type!=='multi'}}" class="hint">{{item.hint}}</view>
+      </block>
+    </scroll-view>
+    <view class="ft">
+      <view wx:if="{{note}}" class="sub nt">{{note}}</view>
+      <view wx:if="{{err}}" class="er" role="alert">{{err}}</view>
+      <view wx:if="{{o.ok}}" class="btn {{o.danger?'pay':''}} {{busy?'off':''}}" hover-class="press" bindtap="submit">{{busy?'正在提交…':o.ok}}</view>
+    </view>
+  </view>
+</view>

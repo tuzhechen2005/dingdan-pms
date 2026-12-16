@@ -1,0 +1,20 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+  <empty wx:if="{{guest}}" title="这里是员工工作区" desc="请在设置中切换到员工身份" />
+  <view wx:else class="page page-bar">
+    <view wx:for="{{list}}" wx:key="id" class="panel-p mt24">
+      <view class="between base"><view class="song h2">{{item.name}}</view><view class="sub">房费的 <text class="num">{{item.percent}}%</text></view></view>
+      <view class="sub">{{item.rooms}} 房</view>
+      <view class="between mt24" style="align-items:flex-end">
+        <view><view class="num bal">{{item.balance}}</view><view class="sub">可提余额<block wx:if="{{item.out}}">，已申请 <text class="num">{{item.out}}</text></block></view></view>
+        <view wx:if="{{item.raw>0}}" class="btn sm ghost" hover-class="press" data-id="{{item.id}}" bindtap="withdraw">申请提现</view>
+      </view>
+    </view>
+    <empty wx:if="{{!list.length}}" title="还没有托管房东" desc="绑定房东和房间后，退房时会自动计算分成" />
+    <view wx:if="{{log.length}}" class="sec">
+      <view class="sec-h"><view class="sec-t">分成与提现</view></view>
+      <view class="panel"><view wx:for="{{log}}" wx:key="id" class="li"><view class="grow"><view>{{item.text}}</view><view class="sub num">{{item.time}}</view></view><view wx:if="{{item.tag}}" class="tag ochre">{{item.tag}}</view><view class="num">{{item.amount}}</view></view></view>
+    </view>
+    <view class="bar"><view wx:if="{{free}}" class="btn grow" hover-class="press" bindtap="add">绑定房东</view><view wx:else class="grow sub">所有房间都已绑定房东</view></view>
+  </view>
+</pg>
+<ui-sheet id="sheet" />

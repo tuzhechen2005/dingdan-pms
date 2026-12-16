@@ -1,0 +1,13 @@
+<view wx:if="{{load==='loading'}}" class="sk">
+  <view class="sk-x sk-a" /><view class="sk-x sk-b" />
+  <view class="sk-x sk-c" wx:for="{{4}}" wx:key="*this" />
+</view>
+<view wx:elif="{{load==='error'}}" class="er">
+  <view class="song er-t">山里信号弱了一下</view>
+  <view class="sub">{{err}}</view>
+  <view class="row g24 mt32">
+    <view class="btn sm" hover-class="press" bindtap="retry">重新连接</view>
+    <view class="btn sm ghost" hover-class="press" bindtap="server">服务地址</view>
+  </view>
+</view>
+<slot wx:else />

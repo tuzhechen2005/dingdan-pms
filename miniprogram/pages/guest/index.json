@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "tab-home": "./home/index",
+    "tab-stay": "./stay/index",
+    "tab-explore": "./explore/index",
+    "tab-me": "./me/index"
+  }
+}

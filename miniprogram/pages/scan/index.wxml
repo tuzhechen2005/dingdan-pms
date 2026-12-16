@@ -1,0 +1,10 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+<scene kind="stream" h="{{420}}" />
+<view class="page">
+  <view class="song h1" style="margin-top:32rpx">坐下来，慢慢点</view>
+  <view class="sub mt8">扫桌上的码，菜会直接送到您的桌</view>
+  <view class="btn mt32" hover-class="press" bindtap="scan"><icon name="scan" size="{{36}}" color="#ffffff" />扫一扫</view>
+  <view class="panel mt32"><view class="field"><view class="k">桌号</view><input value="{{table}}" placeholder="没有码就填桌号，如 A01" placeholder-class="ph" bindinput="input" maxlength="30" /><view class="link" bindtap="byTable">去点单</view></view></view>
+  <view class="row g16 mt24"><view class="btn soft grow" hover-class="press" bindtap="reserve">预约用餐</view><view class="btn soft grow" hover-class="press" bindtap="pickup">前台取餐</view></view>
+</view>
+</pg>

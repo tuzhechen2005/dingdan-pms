@@ -1,0 +1,27 @@
+<block wx:if="{{load==='ok'}}">
+<view class="deep"><view class="deep-bg"><scene kind="band" light="forest" h="{{240}}" /></view><view class="deep-in pad"><view class="between base oh"><view class="song oh-t">订单</view><view class="sub num">{{fetching?'正在查询':count+' 单'}}<text wx:if="{{owe}}"> · 待收 {{owe}}</text></view></view><view class="row g16 os">
+  <view class="search grow"><icon name="search" size="{{32}}" color="#6f7c76" /><input placeholder="姓名、电话、房号、桌号" placeholder-class="ph" value="{{q}}" bindinput="input" confirm-type="search" /></view>
+  <view class="fl {{nf?'on':''}}" hover-class="press" bindtap="filter"><icon name="filter" size="{{36}}" color="{{nf?'#22392f':'#eef1ea'}}" />筛选<text wx:if="{{nf}}" class="num"> {{nf}}</text></view>
+</view></view></view>
+<scroll-view scroll-x class="chips-x ks" enhanced show-scrollbar="{{false}}"><view wx:for="{{kinds}}" wx:key="value" class="chip {{kind===item.value?'on':''}}" data-v="{{item.value}}" bindtap="pickKind">{{item.label}}</view></scroll-view>
+<view class="pad">
+  <view wx:if="{{ferr}}" class="notice warn" bindtap="query">{{ferr}}，点此重试</view>
+  <view wx:if="{{rows.length}}">
+    <block wx:for="{{rows}}" wx:key="id">
+      <view wx:if="{{item.day}}" class="day">{{item.day}}</view>
+      <view class="or" hover-class="press" data-id="{{item.id}}" bindtap="open">
+        <view class="ico {{item.kind==='stay'?'reserved':''}} {{item.status==='cancelled'?'off':''}}"><icon name="{{item.icon}}" size="{{38}}" color="{{item.status==='cancelled'?'#8b9791':item.kind==='stay'?'#35617a':'#2b4a40'}}" /></view>
+        <view class="grow">
+          <view class="row g16"><text class="or-t clip">{{item.title}}</text><text class="tag {{item.status}}">{{item.statusText}}</text></view>
+          <view class="sub num clip">{{item.sub}}</view>
+          <view class="s mute clip">{{item.kindText}} · {{item.channel}}<block wx:if="{{item.guest&&item.kind!=='stay'}}"> · {{item.guest}}</block></view>
+        </view>
+        <view class="right none"><view class="num or-m">{{item.total}}</view><view class="s {{item.due?'due':'mute'}}">{{item.payText}}</view></view>
+      </view>
+    </block>
+    <view wx:if="{{more}}" class="link" style="justify-content:center;display:flex" bindtap="loadMore">再看一些</view>
+  </view>
+  <empty wx:elif="{{!fetching&&!ferr}}" title="没有找到订单" desc="放宽条件再试试" action="清除条件" bind:action="reset" />
+</view>
+</block>
+<ui-sheet id="sheet" />

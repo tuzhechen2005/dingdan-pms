@@ -1,0 +1,32 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+  <empty wx:if="{{guest}}" title="这里是员工工作区" desc="请把核销码出示给前台" />
+  <view wx:else class="page">
+    <view class="in">
+      <input class="num ci" type="number" maxlength="6" value="{{code}}" placeholder="6 位核销码" placeholder-class="ph cph" bindinput="input" />
+      <view wx:if="{{code}}" class="ic" bindtap="clear" aria-role="button" aria-label="清空"><icon name="x" size="{{36}}" color="#55625c" /></view>
+      <view class="btn" hover-class="press" bindtap="scan"><icon name="scan" size="{{36}}" color="#ffffff" />扫码</view>
+    </view>
+    <view wx:if="{{miss}}" class="due mt16">{{miss}}</view>
+
+    <view wx:if="{{hit}}" class="panel-p mt32">
+      <view class="sub">{{hit.kind}}</view>
+      <view class="song h1">{{hit.title}}</view>
+      <view class="mt16"><view class="kv"><view class="k">使用时间</view><view class="v">{{hit.when}}</view></view>
+        <view wx:if="{{hit.who}}" class="kv"><view class="k">客人</view><view class="v">{{hit.who}}</view></view>
+        <view wx:for="{{hit.items}}" wx:key="index" class="kv"><view class="k">{{item.name}}</view><view class="v num">{{item.n}}</view></view>
+        <view class="kv"><view class="k">金额</view><view class="v"><text class="num">{{hit.total}}</text> <text class="{{hit.unpaid?'due':'mute'}}">{{hit.pay}}</text></view></view></view>
+      <view wx:if="{{hit.why}}" class="notice warn mt16">{{hit.why}}</view>
+      <view class="row g16 mt32"><view wx:if="{{hit.unpaid}}" class="btn ghost" hover-class="press" bindtap="pay">先收款</view><view wx:if="{{hit.ok}}" class="btn grow {{busy?'off':''}}" hover-class="press" bindtap="verify">确认核销</view></view>
+    </view>
+
+    <block wx:else>
+      <view class="sec">
+        <view class="sec-h"><view class="sec-t">今天可核销</view><view class="s mute num">{{list.length}}</view></view>
+        <view wx:if="{{list.length}}" class="panel"><view wx:for="{{list}}" wx:key="id" class="li" hover-class="press" data-id="{{item.id}}" bindtap="pick"><view class="grow"><view class="clip">{{item.title}}</view><view class="sub">{{item.sub}}</view></view><view wx:if="{{item.pay}}" class="tag unpaid">{{item.pay}}</view><icon name="right" size="{{30}}" color="#9ba6a0" /></view></view>
+        <view wx:else class="sub">目前没有待核销的预约、商品或套餐。</view>
+      </view>
+      <view wx:if="{{done.length}}" class="sec"><view class="sec-h"><view class="sec-t">今日已核销</view></view><view wx:for="{{done}}" wx:key="id" class="kv"><view class="k num">{{item.at}}</view><view class="grow">{{item.title}}</view></view></view>
+    </block>
+  </view>
+</pg>
+<ui-sheet id="sheet" />

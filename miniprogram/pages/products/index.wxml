@@ -1,0 +1,19 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+  <empty wx:if="{{guest}}" title="这里是员工工作区" desc="请在设置中切换到员工身份" />
+  <view wx:else class="page page-bar">
+    <seg items="{{tabs}}" value="{{kind}}" data-k="kind" bind:change="set" />
+    <view wx:if="{{list.length}}" class="panel mt32">
+      <view wx:for="{{list}}" wx:key="id" class="li top">
+        <view class="grow {{item.out?'out':''}}" hover-class="press" data-id="{{item.id}}" bindtap="edit">
+          <view class="row g16"><text class="pn">{{item.name}}</text><text wx:if="{{item.zhe}}" class="tag warn">{{item.zhe}}</text></view>
+          <view wx:if="{{item.desc}}" class="sub">{{item.desc}}</view>
+          <view class="row g16 mt8"><text class="num">{{item.price}}<text class="s mute">/{{item.unit}}</text></text><text wx:if="{{item.note}}" class="s mute">{{item.note}}</text></view>
+        </view>
+        <view class="sw"><switch checked="{{!item.out}}" color="#2b4a40" data-id="{{item.id}}" bindchange="toggle" aria-label="是否在售" /><view class="s mute">{{item.out?(kind==='dining'?'已沽清':'已停售'):'在售'}}</view></view>
+      </view>
+    </view>
+    <empty wx:else title="还没有{{kindName}}项目" desc="新增后，前台和住客都能直接下单" />
+    <view class="bar"><view wx:if="{{kind==='shop'}}" class="btn ghost" hover-class="press" data-url="/pages/stock/index" bindtap="go">库存</view><view class="btn grow" hover-class="press" bindtap="add">新增{{kindName}}</view></view>
+  </view>
+</pg>
+<ui-sheet id="sheet" />

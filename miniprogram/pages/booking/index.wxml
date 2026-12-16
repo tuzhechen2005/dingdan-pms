@@ -1,0 +1,60 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+<view class="page page-bar">
+  <view class="dates" hover-class="press" bindtap="dates">
+    <view><view class="sub">入住 {{in2}}</view><view class="dd">{{in1}}</view></view>
+    <view class="nn num">{{n}} 晚</view>
+    <view class="right"><view class="sub">离店 {{out2}}</view><view class="dd">{{out1}}</view></view>
+  </view>
+
+  <view wx:if="{{lost}}" class="notice warn mt24">{{lost}}</view>
+  <block wx:if="{{guest}}">
+    <view wx:if="{{building}}" class="notice mt24">包下整栋{{building}}，{{picked.length}} 间房都归您。调整间数会改为普通预订。</view>
+    <view class="panel mt24">
+      <view wx:for="{{types}}" wx:key="key" class="li">
+        <view class="grow"><view class="b">{{item.name}}</view><view class="sub">{{item.building}} · <text class="num">{{item.price}}</text> /晚<text wx:if="{{item.left<=2}}" class="due"> · 仅剩 {{item.left}} 间</text></view></view>
+        <view class="step"><view class="step-b" data-t="{{item.key}}" data-d="-1" bindtap="typeStep" aria-label="减少"><icon name="minus" size="{{28}}" color="#2b4a40" /></view><view class="step-n">{{item.n}}</view><view class="step-b" data-t="{{item.key}}" data-d="1" bindtap="typeStep" aria-label="增加"><icon name="plus" size="{{28}}" color="#2b4a40" /></view></view>
+      </view>
+      <empty wx:if="{{!types.length}}" title="这几天都住满了" desc="换个日期看看" action="改日期" bind:action="dates" />
+    </view>
+  </block>
+  <block wx:else>
+    <view class="row g16 mt24"><view class="pickl grow" hover-class="press" bindtap="pickChannel"><text class="mute s">渠道</text><text class="grow right clip">{{channel}}</text><icon name="down" size="{{26}}" color="#8b9791" /></view><view class="pickl grow" hover-class="press" bindtap="pickCompany"><text class="mute s">协议</text><text class="grow right clip">{{company||'无'}}</text><icon name="down" size="{{26}}" color="#8b9791" /></view></view>
+    <view wx:for="{{buildings}}" wx:for-item="b" wx:key="name" class="bl">
+      <view class="between"><view class="row base g16"><text class="song h2">{{b.name}}</text><text class="sub num">空 {{b.free}} / {{b.total}}</text></view><view class="chip {{b.all?'on':b.canAll?'':'dis'}}" data-b="{{b}}" bindtap="whole">包栋</view></view>
+      <view class="rs"><view wx:for="{{b.rooms}}" wx:key="id" class="rm {{item.on?'on':''}} {{item.why?'dis':''}}" data-id="{{item.id}}" data-why="{{item.why}}" bindtap="toggle"><view class="between"><text class="num rm-n">{{item.name}}</text><text class="rm-s">{{item.why||item.hint}}</text></view><view class="rm-t clip">{{item.type}}</view><view class="num rm-p">{{item.price}}</view></view></view>
+    </view>
+  </block>
+
+  <view class="sec">
+    <view class="sec-h"><text class="sec-t">入住人</text><view wx:if="{{!guest}}" class="link" style="padding:0" bindtap="pickCustomer">从客户里选</view></view>
+    <view class="panel">
+      <view wx:if="{{customer}}" class="field"><view class="k">客户档案</view><view class="grow">{{customer}}</view><view class="link" bindtap="clearCustomer">取消关联</view></view>
+      <view class="field"><view class="k">姓名</view><input value="{{f.guest}}" placeholder="入住联系人" placeholder-class="ph" data-k="guest" bindinput="input" maxlength="40" /></view>
+      <view class="field"><view class="k">电话</view><input type="number" value="{{f.phone}}" placeholder="用于入住联系" placeholder-class="ph" data-k="phone" bindinput="input" maxlength="20" /></view>
+      <view class="field"><view class="k">每日早餐</view><view class="grow" /><view class="step"><view class="step-b" data-d="-1" bindtap="bf" aria-label="减少"><icon name="minus" size="{{28}}" color="#2b4a40" /></view><view class="step-n">{{breakfast}}</view><view class="step-b" data-d="1" bindtap="bf" aria-label="增加"><icon name="plus" size="{{28}}" color="#2b4a40" /></view></view></view>
+      <view class="field"><view class="k">备注</view><input value="{{f.note}}" placeholder="{{guest?'到店时间、带娃或其他需要':'选填'}}" placeholder-class="ph" data-k="note" bindinput="input" maxlength="300" cursor-spacing="120" /></view>
+      <block wx:if="{{!guest}}">
+        <block wx:if="{{more}}">
+          <view class="field"><view class="k">团队名</view><input value="{{f.group}}" placeholder="选填，房态上显示" placeholder-class="ph" data-k="group" bindinput="input" maxlength="60" cursor-spacing="120" /></view>
+          <view class="field"><view class="k">预售券</view><input value="{{f.voucher}}" placeholder="券码，须属于关联客户" placeholder-class="ph" data-k="voucher" bindinput="input" cursor-spacing="120" /></view>
+        </block>
+        <view wx:else class="field" bindtap="toggleMore"><view class="wood">团队名、预售券</view></view>
+      </block>
+    </view>
+  </view>
+  <view wx:if="{{guest&&vouchers.length}}" class="sec">
+    <view class="sec-h"><text class="sec-t">预售券抵房费</text><text class="sub">每单一张，超出不退</text></view>
+    <view class="chips"><view wx:for="{{vouchers}}" wx:key="code" class="chip {{f.voucher===item.code?'on':''}}" data-c="{{item.code}}" bindtap="voucher">抵 {{item.text}}，{{item.end}}止</view></view>
+  </view>
+  <view wx:if="{{guest}}" class="sub mt32">提交后先为你留房，可到订单里付款；未付款前可以自行取消。</view>
+</view>
+<view class="bar">
+  <view class="grow">
+    <view wx:if="{{qerr}}" class="s due">{{qerr}}</view>
+    <block wx:elif="{{quote}}"><view class="row base g16"><text class="num tot">{{quote.total}}</text><text wx:if="{{quote.origin}}" class="num s mute strike">{{quote.origin}}</text></view><view class="s mute clip">{{guest?picked.length+' 间 '+n+' 晚':roomNames+' 房'}}<block wx:if="{{quote.origin}}">，省 {{quote.off}}</block><block wx:if="{{f.voucher}}">，下单时再抵券</block></view></block>
+    <view wx:else class="sub">{{quoting?'正在算价…':'选好房间后显示总价'}}</view>
+  </view>
+  <view class="btn {{picked.length&&!busy&&!qerr?'':'off'}}" hover-class="press" bindtap="submit">{{busy?'正在提交…':'提交预订'}}</view>
+</view>
+</pg>
+<date-range id="dates" /><ui-sheet id="sheet" />

@@ -1,0 +1,36 @@
+<view wx:if="{{load==='ok'}}" class="pad">
+  <view wx:if="{{me}}" class="card" hover-class="press" data-url="/pages/wallet/index{{me.level?'':'?join=1'}}" bindtap="go">
+    <view class="card-bg"><scene kind="pine" light="night" h="{{380}}" /></view>
+    <view class="card-in">
+      <view class="between"><text class="song cd-n">{{me.name}}</text><text class="cd-l">{{me.level?me.levelName:'尚未入会'}}</text></view>
+      <view class="grow" />
+      <block wx:if="{{me.level}}">
+        <view class="row"><view class="grow"><view class="num cd-v">{{me.balance}}</view><view class="cd-k">余额</view></view><view class="grow"><view class="num cd-v">{{me.points}}</view><view class="cd-k">积分</view></view><view class="grow"><view class="num cd-v">{{tickets}}</view><view class="cd-k">张可用券</view></view></view>
+        <view wx:if="{{next}}" class="cd-p"><view class="cd-b"><view class="cd-bi" style="width:{{next.pct}}%" /></view><text>再消费 {{next.gap}} 升{{next.name}}，享{{next.zhe}}</text></view>
+      </block>
+      <view wx:else class="between"><text class="cd-k">办卡免费，住宿享会员价</text><view class="cd-j">去办卡</view></view>
+    </view>
+  </view>
+
+  <view class="sec">
+    <view class="sec-h"><text class="song ttl">山居印记</text><text class="sub num">{{stampText}}</text></view>
+    <view class="stamps"><view wx:for="{{stamps}}" wx:key="name" class="sp {{item.on?'on':''}}"><view class="sp-c"><scene kind="{{item.scene}}" light="day" h="{{170}}" w="{{300}}" /></view><view class="song sp-n">{{item.name}}</view><view class="s mute">{{item.on?'住过':'还没住过'}}</view></view></view>
+  </view>
+
+  <view class="sec">
+    <view class="sec-h"><text class="song ttl">我的订单</text></view>
+    <seg items="{{filters}}" value="{{filter}}" bind:change="pick" />
+    <view wx:for="{{rows}}" wx:key="id" class="or" hover-class="press" data-url="/pages/order/index?id={{item.id}}" bindtap="go">
+      <view class="grow"><view class="row g16"><text class="b clip">{{item.kind==='stay'?'住宿':item.title}}</text><text class="tag {{item.status}}">{{item.statusText}}</text></view><view class="sub num clip">{{item.sub}}</view></view>
+      <view class="right none"><view class="num">{{item.total}}</view><view class="s {{item.due?'due':'mute'}}">{{item.payText}}</view></view>
+    </view>
+    <empty wx:if="{{!rows.length}}" title="{{filter==='all'?'还没有订单':'这里没有待办'}}" desc="{{filter==='all'?'挑两天，到山里住下':''}}" action="{{filter==='all'?'看看房间':''}}" bind:action="book" />
+  </view>
+
+  <view class="sec panel">
+    <view class="li" hover-class="press" data-url="/pages/wallet/index?seg=share" bindtap="go"><text class="grow">邀请朋友</text><icon name="right" size="{{30}}" color="#9ba6a0" /></view>
+    <view class="li" hover-class="press" bindtap="identity"><text class="grow">切换身份</text><text class="sub">{{demo?'演示':''}}</text><icon name="right" size="{{30}}" color="#9ba6a0" /></view>
+    <view class="li" hover-class="press" data-url="/pages/settings/index" bindtap="go"><text class="grow">服务与连接</text><icon name="right" size="{{30}}" color="#9ba6a0" /></view>
+  </view>
+</view>
+<ui-sheet id="sheet" />

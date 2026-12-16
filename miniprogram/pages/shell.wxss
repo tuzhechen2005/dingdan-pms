@@ -1,0 +1,12 @@
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 30; background: var(--paper); padding-left: 32rpx; padding-bottom: 8px; }
+.nav-in { display: flex; align-items: center; gap: 16rpx; white-space: nowrap; }
+.nav-t { font-size: 34rpx; letter-spacing: 1rpx; }
+.nav-role { display: flex; align-items: center; gap: 8rpx; height: 56rpx; padding: 0 18rpx; border-radius: 10rpx; background: var(--wood-soft); color: var(--wood); font-size: 24rpx; }
+.body { padding-bottom: calc(150rpx + var(--safe)); }
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; background: #fff; box-shadow: 0 -8rpx 32rpx rgba(29, 39, 35, .06); padding-bottom: var(--safe); }
+.tab { flex: 1; height: 108rpx; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4rpx; font-size: 21rpx; color: #66736d; }
+.tab.on { color: var(--wood); font-weight: 600; }
+.nav.dk { background: var(--deep); color: #eef1ea; }
+.nav.dk .nav-role { background: rgba(238, 241, 234, .14); color: #eef1ea; }
+.nav-d { color: #b9c8be; }
+.nav-gap { background: var(--deep); }

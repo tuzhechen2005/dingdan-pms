@@ -1,0 +1,13 @@
+<view wx:if="{{on}}" class="mask {{up?'up':''}}" bindtap="close" catchtouchmove="noop">
+  <view class="sheet" catchtap="noop">
+    <view class="between hd"><view class="h2">{{title}}</view><view class="cl" bindtap="close" aria-role="button" aria-label="关闭"><icon name="x" size="{{36}}" color="#55625c" /></view></view>
+    <view class="wk"><text wx:for="日一二三四五六" wx:key="index" class="wk-i">{{item}}</text></view>
+    <scroll-view scroll-y class="bd" scroll-into-view="{{into}}">
+      <view wx:for="{{months}}" wx:for-item="m" wx:key="id" id="{{m.id}}">
+        <view class="mn song">{{m.name}}</view>
+        <view class="days"><view wx:for="{{m.pad}}" wx:key="*this" class="day" /><view wx:for="{{m.days}}" wx:key="d" class="day {{item.c}} {{item.off?'off':''}}" data-d="{{item.d}}" bindtap="pick"><text class="num">{{item.n}}</text><text class="t">{{item.t}}</text></view></view>
+      </view>
+    </scroll-view>
+    <view class="ft between g24"><text class="sub">{{tip}}</text><view class="btn {{(start&&(end||tip!=='请选离店日期'))?'':'off'}}" hover-class="press" bindtap="ok">确定</view></view>
+  </view>
+</view>

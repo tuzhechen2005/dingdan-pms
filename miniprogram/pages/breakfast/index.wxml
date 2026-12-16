@@ -1,0 +1,30 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+  <empty wx:if="{{guest}}" title="这里是员工工作区" desc="请在设置中切换到员工身份" />
+  <view wx:else class="page">
+    <view class="between" style="align-items:flex-end;padding-top:16rpx">
+      <view><view class="sub">{{day}}，还要供应</view><view class="num big">{{remaining}}<text class="un">份</text></view></view>
+      <view class="right sub"><view>应供 <text class="num">{{expected}}</text>　已用 <text class="num">{{usedAll}}</text></view><view wx:if="{{next!==null}}">明早预计 <text class="num">{{next}}</text> 份</view></view>
+    </view>
+    <view class="tr"><view style="width:{{pct}}%" /></view>
+
+    <view class="sec">
+      <view wx:if="{{rows.length}}" class="panel">
+        <view wx:for="{{rows}}" wx:key="id" class="li">
+          <view class="grow">
+            <view><text class="num b rn">{{item.rooms}}</text>　{{item.guest}}</view>
+            <view class="row g8 mt8"><view wx:for="{{item.dots}}" wx:for-item="d" wx:key="index" class="dot {{d?'on':''}}" /><text class="s mute num" style="margin-left:8rpx">{{item.used}}/{{item.total}}</text></view>
+          </view>
+          <view wx:if="{{item.left>0}}" class="btn sm" hover-class="press" data-id="{{item.id}}" bindtap="use">核销</view>
+          <text wx:else class="s mute">已用完</text>
+        </view>
+      </view>
+      <empty wx:else title="今早没有含早餐的住客" desc="入住次日到离店当天可用早餐，份数在预订时填写" />
+    </view>
+
+    <view wx:if="{{log.length}}" class="sec">
+      <view class="sec-h"><view class="sec-t">今日核销</view></view>
+      <view wx:for="{{log}}" wx:key="key" class="kv"><view class="k num">{{item.at}}</view><view class="grow">{{item.text}}</view><view class="v num">{{item.count}} 份</view></view>
+    </view>
+  </view>
+</pg>
+<ui-sheet id="sheet" />

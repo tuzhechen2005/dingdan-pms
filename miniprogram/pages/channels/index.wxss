@@ -1,0 +1,6 @@
+.it { padding: 28rpx 0 20rpx; border-top: 1rpx solid var(--line); }
+.it:first-child { border-top: 0; }
+.ch { padding: 22rpx 0; border-top: 1rpx solid var(--line); }
+.ch:first-child { border-top: 0; }
+.tr { height: 6rpx; background: var(--sunk); margin: 12rpx 0 6rpx; }
+.tr view { height: 100%; background: var(--wood); }

@@ -1,0 +1,2 @@
+.qty { font-size: 36rpx; }
+.at { width: 144rpx; text-align: right; flex: none; }

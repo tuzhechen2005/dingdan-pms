@@ -1,0 +1,28 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+  <empty wx:if="{{guest}}" title="这里是员工工作区" desc="请在设置中切换到员工身份" />
+  <view wx:else class="page page-bar">
+    <seg items="{{tabs}}" value="{{tab}}" data-k="tab" bind:change="set" />
+    <block wx:if="{{tab==='now'}}">
+      <view wx:if="{{list.length}}" class="panel mt32">
+        <view wx:for="{{list}}" wx:key="id" class="li" hover-class="press" data-id="{{item.id}}" bindtap="move">
+          <view class="grow"><view class="clip">{{item.name}}</view><view wx:if="{{!item.stock||item.off}}" class="s {{item.stock?'mute':'due'}}">{{item.stock?'已停售':'缺货，请补货'}}</view></view>
+          <view class="num qty {{item.stock?'':'due'}}">{{item.stock}}<text class="s mute"> {{item.unit}}</text></view>
+          <icon name="right" size="{{30}}" color="#9ba6a0" />
+        </view>
+      </view>
+      <empty wx:else title="还没有商超商品" desc="先新增商品，再回来入库" />
+    </block>
+    <block wx:else>
+      <view wx:if="{{log.length}}" class="panel mt32">
+        <view wx:for="{{log}}" wx:key="id" class="li">
+          <view class="grow"><view class="clip">{{item.name}}</view><view class="sub">{{item.type}}<block wx:if="{{item.note}}">，{{item.note}}</block></view></view>
+          <view class="right"><view class="num {{item.neg?'due':'wood'}}">{{item.d}}</view><view class="num s mute">{{item.flow}}</view></view>
+          <view class="num s mute at">{{item.at}}</view>
+        </view>
+      </view>
+      <empty wx:else title="还没有出入库记录" desc="入库、销售和盘点都会自动记在这里" />
+    </block>
+    <view class="bar"><view class="btn ghost" hover-class="press" bindtap="tools">导入导出</view><view class="btn grow" hover-class="press" data-url="/pages/products/index?kind=shop" bindtap="go">管理商品</view></view>
+  </view>
+</pg>
+<ui-sheet id="sheet" />

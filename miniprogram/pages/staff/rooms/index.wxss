@@ -1,0 +1,57 @@
+.dt { margin: 8rpx -16rpx 0; }
+.ar { width: 72rpx; height: 72rpx; display: flex; align-items: center; justify-content: center; }
+.dt-c { display: flex; align-items: baseline; gap: 16rpx; height: 80rpx; line-height: 80rpx; }
+.dt-d { font-size: 50rpx; font-weight: 600; }
+.today { font-size: 24rpx; padding: 8rpx 20rpx; border-radius: 28rpx; background: rgba(238, 241, 234, .16); }
+.stats { display: flex; margin-top: 12rpx; }
+.st { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 12rpx 0 16rpx; position: relative; }
+.st-n { font-size: 56rpx; line-height: 1.15; }
+.st-k { font-size: 23rpx; color: #b9c8be; }
+.st.z .st-n { color: rgba(238, 241, 234, .42); }
+.st.on::after { content: ''; position: absolute; left: 0; width: 56rpx; bottom: 0; height: 4rpx; background: #fff; }
+.hd { padding: 12rpx 0 24rpx; }
+.btn.nb { background: #f3f4f0; color: #22392f; font-weight: 600; }
+.types { padding: 28rpx 0 4rpx 32rpx; }
+.bd { margin-top: 36rpx; }
+.bd-h { margin-bottom: 18rpx; }
+.bd-p { width: 88rpx; height: 64rpx; border-radius: 12rpx; overflow: hidden; flex: none; }
+.bd-n { font-size: 34rpx; }
+.tiles { display: flex; flex-wrap: wrap; gap: 14rpx; }
+.tile { width: calc((100% - 28rpx) / 3); height: 184rpx; padding: 20rpx 20rpx 16rpx; border-radius: 20rpx; background: #fff; box-shadow: var(--lift); display: flex; flex-direction: column; }
+.t-no { font-size: 42rpx; line-height: 1.1; }
+.t-st { font-size: 21rpx; }
+.t-g { font-size: 25rpx; margin-top: auto; }
+.t-b { font-size: 22rpx; height: 34rpx; opacity: .86; }
+.tile.clean .t-st, .tile.clean .t-g, .tile.clean .t-b { color: var(--ink2); opacity: 1; }
+.tile.in, .tile.out { background: var(--wood); color: #fff; }
+.tile.out { box-shadow: inset 0 -8rpx 0 #c9974f; }
+.tile.rsv { background: var(--stream-soft); color: #23485d; box-shadow: none; }
+.tile.dirty { background: var(--ochre-soft); color: #6a4e12; box-shadow: none; }
+.tile.repair { background: var(--sunk); color: var(--ink2); box-shadow: none; }
+.tile.hold { background: var(--plum-soft); color: var(--plum); box-shadow: none; }
+.owe { font-size: 20rpx; line-height: 30rpx; padding: 0 8rpx; border-radius: 6rpx; background: #fff; color: var(--due); }
+.cal { display: flex; margin-top: 24rpx; background: #fff; box-shadow: var(--lift); }
+.c-l { width: 136rpx; flex: none; border-right: 1rpx solid var(--line); }
+.c-x { flex: 1; width: 0; }
+.c-h { flex: none; height: 116rpx; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.25; }
+.c-w { font-size: 21rpx; color: var(--ink3); }
+.c-n { font-size: 32rpx; }
+.c-f { font-size: 19rpx; color: var(--ink3); }
+.c-h.td { background: var(--wood-soft); }
+.c-h.td .c-n { color: var(--wood); font-weight: 700; }
+.we { background: #f7f8f5; }
+.c-r0 { height: 92rpx; padding-left: 24rpx; display: flex; flex-direction: column; justify-content: center; border-top: 1rpx solid var(--line); line-height: 1.25; }
+.c-no { font-size: 32rpx; }
+.c-ty { font-size: 18rpx; color: var(--ink3); white-space: nowrap; overflow: hidden; }
+.c-ty.dirty { color: var(--ochre); }
+.c-r { position: relative; display: flex; height: 92rpx; border-top: 1rpx solid var(--line); }
+.c-r.off { background: repeating-linear-gradient(135deg, #f0f2ee 0 8rpx, #e6e9e3 8rpx 16rpx); }
+.c-c { flex: none; display: flex; align-items: center; justify-content: center; font-size: 21rpx; color: #8b9791; border-right: 1rpx solid #edf0ea; }
+.c-r.off .c-c { background: transparent; border-color: transparent; }
+.cb { position: absolute; top: 14rpx; height: 64rpx; padding: 0 12rpx; border-radius: 14rpx; display: flex; align-items: center; gap: 8rpx; font-size: 23rpx; overflow: hidden; }
+.cb.cut { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.cb.reserved, .lg-i.reserved { background: #c9dae2; color: #1f4357; }
+.cb.active, .lg-i.active { background: var(--wood); color: #fff; }
+.dot { width: 14rpx; height: 14rpx; border-radius: 50%; background: #c9594c; flex: none; box-shadow: 0 0 0 2rpx #fff; }
+.lg { margin-top: 20rpx; flex-wrap: wrap; }
+.lg-i { width: 32rpx; height: 18rpx; border-radius: 4rpx; }

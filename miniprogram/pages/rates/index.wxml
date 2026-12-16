@@ -1,0 +1,48 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+  <empty wx:if="{{guest}}" title="这里是员工工作区" desc="请在设置中切换到员工身份" />
+  <empty wx:elif="{{none}}" title="还没有房间" desc="先在房间档案里建好房号" />
+  <view wx:else class="page page-bar">
+    <seg items="{{tabs}}" value="{{tab}}" data-k="tab" bind:change="set" />
+
+    <block wx:if="{{tab==='rate'}}">
+      <scroll-view scroll-x class="chips-x mt24" enhanced show-scrollbar="{{false}}"><view wx:for="{{rooms}}" wx:key="id" class="chip num {{item.id===room?'on':''}}" data-id="{{item.id}}" bindtap="pickRoom">{{item.name}}</view></scroll-view>
+      <view class="between mt16 sub"><text>{{info}}</text><text>基础价 <text class="num">{{base}}</text></text></view>
+      <view class="panel-p mt24 cal">
+        <view class="between">
+          <view class="ar {{canPrev?'':'hid'}}" data-d="-1" bindtap="month" aria-role="button" aria-label="上个月"><icon name="left" size="{{32}}" /></view>
+          <view class="song h2">{{month}}</view>
+          <view class="ar" data-d="1" bindtap="month" aria-role="button" aria-label="下个月"><icon name="right" size="{{32}}" /></view>
+        </view>
+        <view class="wk"><text wx:for="{{week}}" wx:key="index">{{item}}</text></view>
+        <view class="days">
+          <view wx:for="{{blank}}" wx:key="*this" class="d" />
+          <view wx:for="{{days}}" wx:key="d" class="d {{item.past?'past':''}} {{item.today?'today':''}} {{item.sold?'sold':''}}" hover-class="{{item.past?'':'press'}}" data-d="{{item.d}}" bindtap="day">
+            <text class="num dn">{{item.n}}</text><text class="num dp {{item.c}}">{{item.p}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="row g24 s mute mt16 wrap"><view class="row g8"><view class="key" />已订</view><text class="due">高于基础价</text><text class="stream">低于基础价</text></view>
+      <view class="bar"><view class="btn grow" hover-class="press" bindtap="bulkRate">批量改价</view></view>
+    </block>
+
+    <block wx:else>
+      <view class="between mt16">
+        <view class="row g8 cp" hover-class="press" bindtap="pickChannel"><text class="song h2">{{channel}}</text><icon name="down" size="{{30}}" /></view>
+        <view class="sub">{{closed?'两周内关闭 '+closed+' 个房晚':'两周内全部开放'}}</view>
+      </view>
+      <view class="between"><view class="ar {{canBack?'':'hid'}}" data-d="-1" bindtap="shift" aria-role="button" aria-label="前两周"><icon name="left" size="{{32}}" /></view><view class="num sub">{{range}}</view><view class="ar" data-d="1" bindtap="shift" aria-role="button" aria-label="后两周"><icon name="right" size="{{32}}" /></view></view>
+      <view class="mx">
+        <view class="lc"><view class="hh" /><view wx:for="{{rows}}" wx:key="id" class="cc num b">{{item.name}}</view></view>
+        <scroll-view scroll-x class="grow" enhanced show-scrollbar="{{false}}">
+          <view class="inner">
+            <view class="mr"><view wx:for="{{heads}}" wx:key="d" class="hh {{item.wk?'due':''}}"><text class="num">{{item.n}}</text><text>{{item.w}}</text></view></view>
+            <view wx:for="{{rows}}" wx:for-item="r" wx:key="id" class="mr"><view wx:for="{{r.cells}}" wx:key="d" class="cc" data-r="{{r.id}}" data-d="{{item.d}}" bindtap="cell"><view class="sq {{item.off?'off':''}} {{item.sold?'sd':''}}">{{item.off?'关':item.sold?'订':''}}</view></view></view>
+          </view>
+        </scroll-view>
+      </view>
+      <view class="sub mt16">点格子切换当晚开关。「订」为已有预订，改动只影响之后的销售。</view>
+      <view class="bar"><view class="btn grow" hover-class="press" bindtap="bulkChannel">批量开关房</view></view>
+    </block>
+  </view>
+</pg>
+<ui-sheet id="sheet" />

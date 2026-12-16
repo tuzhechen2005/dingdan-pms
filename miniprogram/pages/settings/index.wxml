@@ -1,0 +1,28 @@
+<view class="page">
+  <view class="sec" style="margin-top:16rpx">
+    <view class="sec-h"><view class="sec-t">以谁的身份使用</view></view>
+    <view class="panel">
+      <view wx:for="{{roles}}" wx:key="value" class="li" hover-class="press" data-v="{{item.value}}" bindtap="pick">
+        <view class="grow"><view class="{{item.value===role?'b':''}}">{{item.name}}</view><view class="sub">{{item.desc}}</view></view>
+        <icon name="{{item.value===role?'check':'right'}}" size="{{34}}" color="{{item.value===role?'#2b4a40':'#9ba6a0'}}" />
+      </view>
+    </view>
+    <view class="sub mt16">{{demo?'体验版使用固定的演示身份，正式上线后改为微信登录。':'切换身份会用当前微信重新登录。'}}</view>
+  </view>
+
+  <view class="sec">
+    <view class="sec-h"><view class="sec-t">门店服务</view><view wx:if="{{state}}" class="s {{state==='bad'?'due':state==='ok'?'wood':'mute'}}">{{state==='ok'?msg:state==='ing'?msg:'未连接'}}</view></view>
+    <view class="panel"><view class="field"><input wx:if="{{demo}}" value="{{input}}" placeholder="http://127.0.0.1:3789" placeholder-class="ph" bindinput="input" /><view wx:else class="grow clip">{{base}}</view></view></view>
+    <view wx:if="{{state==='bad'}}" class="notice warn mt16">{{msg}}</view>
+    <view class="row g16 mt24">
+ <view class="btn {{input===base?'ghost':''}}" hover-class="press" bindtap="{{input===base?'check':'save'}}">{{input===base?'重新检测':'检测并保存'}}</view>
+      <view wx:if="{{demo}}" class="btn ghost" hover-class="press" bindtap="reset">恢复默认</view>
+    </view>
+    <view class="sub mt16">{{demo?'演示服务只在本机开放，请用开发者工具的模拟器体验。真机需要门店部署 HTTPS 服务并配置合法域名。':'服务地址由门店发布时设定，不能在这里修改。'}}</view>
+  </view>
+
+  <view class="sec">
+    <view class="sec-h"><view class="sec-t">关于收付款</view></view>
+    <view class="sub">{{demo?'微信、支付宝、收款码、充值与预售均为记账演示，不会产生真实扣款或到账。':'线上付款以支付平台确认的结果为准；充值与预售由前台收款后登记。'}}房东提现只登记申请。</view>
+  </view>
+</view>

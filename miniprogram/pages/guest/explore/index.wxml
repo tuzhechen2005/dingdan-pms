@@ -1,0 +1,17 @@
+<view wx:if="{{load==='ok'}}" class="pad">
+  <view class="eat">
+    <view class="song eat-t">山里吃饭</view>
+    <view class="sub">{{food||'厨房暂时歇着'}}</view>
+    <view class="row g16 mt24">
+      <view class="btn grow" hover-class="press" data-url="/pages/scan/index" bindtap="go"><icon name="scan" size="{{34}}" color="#ffffff" />在店点餐</view>
+      <view class="btn soft grow" hover-class="press" data-url="/pages/pos/index?kind=dining&source=reserve" bindtap="go">预约用餐</view>
+    </view>
+  </view>
+  <view wx:for="{{groups}}" wx:for-item="g" wx:key="kind" class="sec">
+    <view class="sec-h"><text class="song ttl">{{g.name}}</text></view>
+    <view wx:for="{{g.rows}}" wx:key="id" class="mi {{item.out?'out':''}}" hover-class="press" data-kind="{{item.kind}}" data-id="{{item.id}}" data-out="{{item.out}}" bindtap="open">
+      <view class="mi-h"><text class="mi-n">{{item.name}}</text><view class="ld" /><text class="num mi-p">{{item.price}}</text><text class="s mute">/{{item.unit}}</text></view>
+      <view wx:if="{{item.desc||item.out||item.off}}" class="sub mi-d"><text wx:if="{{item.out}}">暂时订不了 </text><text wx:if="{{item.off}}" class="due">{{item.off}} </text>{{item.desc}}</view>
+    </view>
+  </view>
+</view>

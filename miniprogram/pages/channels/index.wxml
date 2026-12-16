@@ -1,0 +1,29 @@
+<pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
+  <empty wx:if="{{guest}}" title="这里是员工工作区" desc="请在设置中切换到员工身份" />
+  <view wx:else class="page page-bar">
+    <seg items="{{tabs}}" value="{{tab}}" data-k="tab" bind:change="set" />
+    <block wx:if="{{tab==='orders'}}">
+      <view class="sub mt24">订单由前台手动登记，尚未与渠道平台直连。</view>
+      <view wx:if="{{list.length}}" class="panel mt24">
+        <view wx:for="{{list}}" wx:key="key" class="it">
+          <view hover-class="press" data-id="{{item.id}}" bindtap="open">
+            <view class="between"><view class="b">{{item.channel}} <text class="num s mute">{{item.ext}}</text></view><view class="tag {{item.st}}">{{item.text}}</view></view>
+            <view class="between mt8"><view>{{item.guest}}，{{item.rooms}} 房</view><view class="num">{{item.total}}</view></view>
+            <view class="between sub"><view>{{item.span}}</view><view>{{item.pay}}</view></view>
+          </view>
+          <view wx:if="{{item.can}}" class="row" style="justify-content:flex-end"><view class="link due" hover-class="press" data-key="{{item.key}}" bindtap="cancel">撤销订单</view></view>
+        </view>
+      </view>
+      <empty wx:else title="还没有渠道订单" desc="收到携程、飞猪等平台订单后，在这里登记占房" />
+    </block>
+    <view wx:else class="panel mt32">
+      <view wx:for="{{rows}}" wx:key="name" class="ch">
+        <view class="between base"><view>{{item.name}}</view><view class="num s">{{item.n}} 单　{{item.nights}} 间夜　{{item.amount}}</view></view>
+        <view class="tr"><view style="width:{{item.w}}%" /></view>
+        <view wx:if="{{item.closed}}" class="s mute"><text class="num">{{item.closed}}</text> 个房晚已关闭</view>
+      </view>
+    </view>
+    <view class="bar"><view class="btn ghost" hover-class="press" data-url="/pages/rates/index?tab=channel" bindtap="go">渠道开关房</view><view class="btn grow" hover-class="press" bindtap="add">录入订单</view></view>
+  </view>
+</pg>
+<ui-sheet id="sheet" />

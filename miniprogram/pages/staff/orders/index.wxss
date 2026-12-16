@@ -1,0 +1,10 @@
+.oh { padding-top: 8rpx; }
+.oh-t { font-size: 50rpx; line-height: 80rpx; }
+.os { padding: 8rpx 0 28rpx; }
+.fl { display: flex; align-items: center; gap: 8rpx; height: 80rpx; padding: 0 24rpx; border-radius: 18rpx; color: #eef1ea; background: rgba(238, 241, 234, .16); font-size: 26rpx; white-space: nowrap; }
+.fl.on { background: #f3f4f0; color: #22392f; }
+.ks { padding: 28rpx 0 4rpx 32rpx; }
+.day { font-size: 25rpx; color: var(--ink2); padding: 32rpx 0 14rpx; }
+.or { display: flex; align-items: center; gap: 22rpx; padding: 26rpx 26rpx; background: #fff; border-radius: 20rpx; box-shadow: var(--lift); margin-bottom: 16rpx; }
+.or-t { font-size: 31rpx; font-weight: 600; }
+.or-m { font-size: 33rpx; }

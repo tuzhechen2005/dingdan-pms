@@ -1,0 +1,19 @@
+/* 小票：上下锯齿由撕线代替 */
+.slip { background: #fff; border-radius: 24rpx; padding: 40rpx 36rpx 32rpx; box-shadow: var(--lift); margin-top: 8rpx; overflow: hidden; }
+.cut { position: relative; align-self: stretch; height: 0; border-top: 2rpx dashed #cfd6ce; margin: 32rpx -8rpx; }
+.cut::before, .cut::after { content: ''; position: absolute; top: -18rpx; width: 36rpx; height: 36rpx; border-radius: 50%; background: var(--paper); }
+.cut::before { left: -46rpx; } .cut::after { right: -46rpx; }
+.am { font-size: 92rpx; line-height: 1.2; letter-spacing: -1rpx; margin-top: 8rpx; }
+.am2 { font-size: 44rpx; }
+.ico.sel { background: var(--wood); }
+.rd { width: 44rpx; height: 44rpx; border-radius: 50%; box-shadow: inset 0 0 0 2rpx #b4beb8; display: flex; align-items: center; justify-content: center; flex: none; }
+.rd.on { background: var(--wood); box-shadow: none; }
+.co { padding: 0 0 28rpx; }
+.no { opacity: .5; }
+.cf { font-size: 38rpx; width: 120rpx; flex: none; color: var(--due); }
+.ok { display: flex; flex-direction: column; align-items: center; padding-top: 56rpx; text-align: center; }
+.ok-i { width: 104rpx; height: 104rpx; border-radius: 50%; background: var(--wood); display: flex; align-items: center; justify-content: center; margin-bottom: 24rpx; }
+.ok-m { font-size: 84rpx; line-height: 1.3; }
+.w { align-self: stretch; }
+.code { width: 420rpx; height: 420rpx; margin-bottom: 16rpx; }
+.ok-b { margin-top: 48rpx; display: flex; flex-direction: column; gap: 20rpx; }

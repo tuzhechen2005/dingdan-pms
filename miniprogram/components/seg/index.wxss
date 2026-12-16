@@ -1,0 +1,9 @@
+.seg { display: flex; gap: 40rpx; border-bottom: 1rpx solid var(--line); }
+.seg-i { position: relative; height: 84rpx; display: flex; align-items: center; font-size: 28rpx; color: var(--ink3); white-space: nowrap; }
+.seg-i.on { color: var(--ink); font-weight: 600; }
+.seg-i.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1rpx; height: 4rpx; background: var(--wood); }
+.seg-n { margin-left: 8rpx; font-size: 22rpx; font-weight: 400; }
+.seg.inv { border-color: rgba(238, 241, 234, .2); }
+.seg.inv .seg-i { color: #b9c8be; }
+.seg.inv .seg-i.on { color: #fff; }
+.seg.inv .seg-i.on::after { background: #fff; }

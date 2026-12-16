@@ -1,0 +1,7 @@
+.big { font-size: 104rpx; line-height: 1.15; }
+.un { font-size: 28rpx; margin-left: 10rpx; color: var(--ink2); }
+.tr { height: 8rpx; background: #dde2dc; margin-top: 20rpx; }
+.tr view { height: 100%; background: var(--wood); transition: width .3s; }
+.rn { font-size: 34rpx; }
+.dot { width: 18rpx; height: 18rpx; border-radius: 50%; box-shadow: inset 0 0 0 2rpx #9aa8a0; }
+.dot.on { background: var(--wood); box-shadow: none; }
