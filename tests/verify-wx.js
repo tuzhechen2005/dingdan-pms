@@ -68,7 +68,8 @@ async function checkTab(p,tab,label){
   events.push({page:p.path,tab})
 }
 async function visit(name,params=''){
-  await mini.reLaunch('/pages/'+name+'/index'+params)
+  // Wait for this page's load state instead of a fixed three seconds on every route.
+  await mini.callWxMethod('reLaunch',{url:'/pages/'+name+'/index'+params})
   return at(name)
 }
 async function journey(){
@@ -117,6 +118,14 @@ async function journey(){
   await until(async()=> (await linked()).paid===596,'收款读回')
   await tap(p,'.ok-b .btn','退房')
   p=await at('order')
+  const receipts=await until(async()=>{
+    const rows=await p.data('pays')
+    return rows?.length&&rows
+  },'订单显示收款记录')
+  assert.equal(receipts.length,1)
+  assert.equal(receipts[0].amount,'¥596')
+  assert.ok(receipts[0].at)
+  await shot('04-paid-order')
   await tap(p,'.bar .btn','办理退房')
   await sheet(p)
   await until(async()=> (await linked()).status==='completed','退房读回')
@@ -183,6 +192,7 @@ async function tour(){
   await tap(stay,'.ty','庭院大床房')
   p=await at('booking')
   await until(async()=> (await p.data('quote.total'))==='¥444.60','住客会员价')
+  await shot('11-guest-booking')
   await tap(p,'.bar .btn')
   p=await at('order')
   const b=await until(async()=> (await read()).orders.find(o=>o.status==='reserved'&&o.customerId==='c1'&&o.roomIds?.includes('r101')),'前台读回住客订单')
