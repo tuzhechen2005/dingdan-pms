@@ -25,6 +25,8 @@
 2. `notify(headers, rawBody)` 接收原始 Buffer 或 UTF-8 字符串，检查平台公钥 ID、五分钟时间偏差和原文签名，再解密回调资源。仅接受本应用和商户的 JSAPI 人民币成功交易。返回 `{outTradeNo, transactionId, tradeState, total, openid, successTime}`，total 取订单总额的整数分。商户应按[支付成功通知](https://pay.wechatpay.cn/doc/v3/merchant/4012791902)和[解密说明](https://pay.wechatpay.cn/doc/v3/merchant/4012071382)处理重复通知与失败重试。
 3. `await query(outTradeNo)` 主动查询该商户单号。结果字段与通知一致，未支付时部分字段可为空。仅 SUCCESS 可进入入账校验。请求超时、平台错误、验签失败都保留未确认状态，由业务层继续查单。参阅[商户订单号查询订单](https://pay.wechatpay.cn/doc/v3/merchant/4012791859)和[查询串签名](https://pay.wechatpay.cn/doc/v3/merchant/4012365337)。
 
+验签成功的通知和查单结果使用 success_time 所含时区计算付款时刻。非法日期和缺少时区的时间字符串会被拒绝。字段缺失时按[首次确认时间](payment.md)记账。营业日归属与网关签名的五分钟时钟检查相互独立。
+
 ## 离线验收
 
 在仓库根目录执行 `node scripts/run.cjs --test tests/wechatpay.test.js`。测试在运行时生成临时密钥，用内存应答替代商户请求，不向外部平台发单。该测试未验证真实商户权限、设备收银台、回调公网可达性、实扣、清算或退款。

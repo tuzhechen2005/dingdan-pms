@@ -5,6 +5,14 @@ const {context}=require('./core')
 const {checkout}=require('./billing')
 const {identityHash}=require('./identity')
 
+// Never let Date.parse roll an invalid settlement date into the next business day.
+function validPaymentTime(value) {
+  if(typeof value!=='string' ||
+    !/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.test(value)) return false
+  const day=value.slice(0,10)
+  return Number.isFinite(Date.parse(value)) && new Date(day).toISOString().slice(0,10)===day
+}
+
 function paymentProviders(env) {
   const result={}
   if(Object.keys(env).some(k=>k.startsWith('WECHAT_PAY_'))) {
@@ -68,10 +76,14 @@ function payments(db,providers) {
         const hash=identityHash(providers.wechat.appid||'',proof.openid)
         assert(proof.openid && 'wx_'+hash.slice(0,32)===o.customerId,'交易付款人不符',409)
       }
+      const timed=proof.successTime!=null
+      assert(!timed||validPaymentTime(proof.successTime),'交易付款时间无效',409)
+      const paidAt=timed?new Date(proof.successTime).toISOString():c.now
       checkout(state,{orderId,method,couponId:lock.couponId,expectedDue:lock.due},
-        {...c,couponDay:localDay(lock.createdAt)})
+        {...c,now:paidAt,today:localDay(paidAt),couponDay:localDay(lock.createdAt)})
       const payment=state.payments.find(x=>x.orderId===orderId)
-      Object.assign(payment,{simulated:false,transactionId:ref,outTradeNo})
+      Object.assign(payment,{simulated:false,transactionId:ref,outTradeNo,
+        confirmedAt:c.now,timeSource:timed?'gateway':'confirmation'})
       return {orderId,status}
     }).result
   }
@@ -83,12 +95,16 @@ function payments(db,providers) {
     const {result:lock}=db.write({},s=>{
       const o=orderFor(s,actor,orderId)
       const c=context(s,actor)
+      const old=o.pendingPayment
+      if(old) {
+        assert(old.method===method&&old.couponId===(p.couponId||null),'该订单支付中，请先查询结果',409)
+        c.couponDay=localDay(old.createdAt)
+      }
       const q=checkout(s,p,c,true)
       assert(q.due>0,'应收为零时请使用余额或前台结算')
       assert(p.expectedDue===undefined||q.due===p.expectedDue,'请重新试算',409)
-      if(o.pendingPayment) {
-        const old=o.pendingPayment
-        assert(old.method===method&&old.couponId===q.couponId,'该订单支付中，请先查询结果',409)
+      if(old) {
+        assert(old.due===q.due,'锁单金额已变化，请先查询结果',409)
         return old
       }
       const outTradeNo='P'+randomBytes(14).toString('hex')
@@ -132,4 +148,4 @@ function payments(db,providers) {
   }
   return {create,query,notify}
 }
-module.exports={payments,protectPending,paymentProviders}
+module.exports={payments,protectPending,paymentProviders,validPaymentTime}

@@ -2,6 +2,7 @@
 
 const { createHash, createPrivateKey, createPublicKey, randomUUID, sign, verify } = require('node:crypto')
 const { assert } = require('./common')
+const { validPaymentTime } = require('./payment')
 
 function alipayConfig(env) {
   const { ALIPAY_APP_ID:appId, ALIPAY_SELLER_ID:sellerId,
@@ -127,7 +128,15 @@ function makeAlipay({appId,sellerId,privateKey,alipayPublicKey,transport = fetch
     }
     check(['TRADE_SUCCESS','TRADE_FINISHED'].includes(data.trade_status),'支付宝交易状态无法确认')
     check(typeof data.trade_no === 'string' && /^\d{1,64}$/.test(data.trade_no),'支付宝交易号无效')
-    return {outTradeNo,amount,status:'paid',tradeNo:data.trade_no}
+    const result = {outTradeNo,amount,status:'paid',tradeNo:data.trade_no}
+    if (data.send_pay_date != null) {
+      const stamp = data.send_pay_date
+      check(typeof stamp === 'string','支付宝付款时间无效')
+      result.successTime = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(stamp)
+        ? stamp.replace(' ','T') + '+08:00' : stamp
+      check(validPaymentTime(result.successTime),'支付宝付款时间无效')
+    }
+    return result
   }
   return {precreate,query}
 }

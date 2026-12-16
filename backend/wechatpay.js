@@ -4,6 +4,7 @@
 const { readFileSync } = require('node:fs')
 const { randomBytes, createPrivateKey, createPublicKey, createDecipheriv, sign, verify } = require('node:crypto')
 const { assert } = require('./common')
+const { validPaymentTime } = require('./payment')
 
 const ORIGIN = 'https://api.mch.weixin.qq.com'
 const SCHEME = 'WECHATPAY2-SHA256-RSA2048'
@@ -151,7 +152,7 @@ function createWechatPay(options) {
       assert(data.trade_type === 'JSAPI' && token(data.transaction_id, 32))
       assert(data.amount?.currency === 'CNY' && cents(data.amount.total))
       assert(token(data.payer?.openid, 128))
-      assert(typeof data.success_time === 'string' && Number.isFinite(Date.parse(data.success_time)))
+      assert(data.success_time == null || validPaymentTime(data.success_time))
     }
     return {
       outTradeNo: data.out_trade_no, tradeState: state, transactionId: data.transaction_id ?? null,

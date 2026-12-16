@@ -169,7 +169,9 @@ test('WP04 通知使用原始报文验签并验证密文完整性，只接收本
       { original_type: 'other' }, { ciphertext: 'AA==' }].map(p => ({ ...envelope, resource: { ...envelope.resource, ...p } })),
     ...[{ appid: 'wxOther' }, { mchid: '9999999999' }, { trade_state: 'NOTPAY' },
       { trade_type: 'NATIVE' }, { amount: { currency: 'USD', total: 100 } }, { amount: { currency: 'CNY', total: 1.5 } },
-      { payer: {} }, { transaction_id: '' }, { success_time: 'invalid' }, { out_trade_no: '../' }]
+      { payer: {} }, { transaction_id: '' }, { success_time: 'invalid' }, { out_trade_no: '../' },
+      { success_time: '2026-02-30T14:20:00+08:00' }, { success_time: '2026-09-18T24:00:00+08:00' },
+      { success_time: '2026-09-18 13:30:00' }]
       .map(p => notification({ ...transaction, ...p }))
   ]
   for (const bad of invalid) {

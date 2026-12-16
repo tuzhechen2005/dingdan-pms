@@ -92,6 +92,15 @@ test('支付宝查单区分等待、关闭、完成、买家已付卖家未收�
   await assert.rejects(check({credit_pay_mode:'creditAdvanceV2'}))
 })
 
+test('支付宝付款时间按北京时间解析，不接受自动进位或含糊日期', async () => {
+  const query = send_pay_date => gateway(async () =>
+    reply({...paid,seller_id:env.ALIPAY_SELLER_ID,send_pay_date})).query(order)
+  assert.equal((await query('2026-09-18 23:59:59')).successTime,'2026-09-18T23:59:59+08:00')
+  for (const invalid of ['2026-02-30 12:00:00', '2026-09-18 24:00:00', '2026-09-18', 123, '']) {
+    await assert.rejects(query(invalid), {status:502})
+  }
+})
+
 test('即使签名有效，商户、单号、金额、币种或绑定标识异常也不能收款', async () => {
   for (const change of [
     {seller_id:'2088000000000001'}, {app_id:'0000000000000012'}, {out_trade_no:'OTHER'},

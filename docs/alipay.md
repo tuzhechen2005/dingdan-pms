@@ -20,7 +20,8 @@
 `alipayConfig(env)` 返回配置或 null。将配置交给 `makeAlipay(config)`，获得下面两个异步方法。业务锁单和账务确认由支付服务统一处理。
 
 - `precreate({outTradeNo,amount,subject})` 通过 `alipay.trade.precreate` 返回 `{outTradeNo,qrCode}`。预单和二维码设置 5 分钟相对超时。码串只供展示，不能当作付款凭证。
-- `query({outTradeNo,amount})` 通过 `alipay.trade.query` 发起一次查询，返回 `{outTradeNo,amount,status,tradeNo?}`。业务层可以对同一锁单重复查询。等待买家支付或卖家尚未收款时为 pending，确认关闭且未发现付款记录时为 closed。通过核对的成功或完成交易才返回 paid 和支付宝交易号 tradeNo。
+- `query({outTradeNo,amount})` 通过 `alipay.trade.query` 发起一次查询，返回 `{outTradeNo,amount,status,tradeNo?,successTime?}`。业务层可以对同一锁单重复查询。等待买家支付或卖家尚未收款时为 pending，确认关闭且未发现付款记录时为 closed。通过核对的成功或完成交易才返回 paid 和支付宝交易号 tradeNo。
+- 验签通过后，按北京时间解析 send_pay_date 的年月日和时分秒，若使用带时区的 ISO 时间则保留该时区。非法日期拒绝入账。缺少此字段时按[首次确认时间](payment.md)记账。
 - 金额为人民币元，精确到分。商户单号限定 1 至 64 位英文字母、数字或下划线，必须由服务端生成。标题最长 256 字，避免斜杠、等号、与号及控制字符。
 
 两项动作采用[支付宝 OpenAPI V3 交易接口](https://github.com/alipay/alipay-sdk-java-all/blob/master/v3/docs/AlipayTradeApi.md)。签名覆盖请求方法、路径和正文，验签使用响应原始字节，依据[官方 Node SDK 的 V3 实现](https://github.com/alipay/alipay-sdk-nodejs-all/blob/master/src/alipay.ts)。响应签名缺失、时间戳偏差超过 5 分钟、请求超时或返回无法解析时，均不确认入账。服务器时钟需准确。
