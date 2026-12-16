@@ -1,0 +1,14 @@
+{
+  "name": "dingdan-pms",
+  "version": "0.1.0",
+  "private": true,
+  "description": "单店度假住宿与多业态经营管理服务",
+  "engines": {"node": ">=22.13"},
+  "scripts": {
+    "start": "node scripts/run.cjs backend/server.js",
+    "test": "node scripts/run.cjs --test tests/*.test.js",
+    "verify:api": "node scripts/run.cjs tests/verify-api.js",
+    "verify:wx": "node scripts/run.cjs tests/verify-wx.js"
+  },
+  "devDependencies": {"miniprogram-automator":"0.13.0"}
+}

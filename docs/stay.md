@@ -15,13 +15,22 @@
 
 `room.quote` 同预订参数，可不填联系人、电话。不传预售券，返回含 originalTotal、roomTotal、lines 的试算结果，不占房。展示实际成交价以 room.book 返回为准。
 
+## 每日房情
+
+员工用 `GET /api/daily?date=2027-04-16` 查日期，今天的数据也见 `data.daily`。
+
+- date 为所查营业日。rooms[] 含基础房间信息，price 使用当日定价，occupancy 为 available、reserved、active、repair 或 hold，orderId 为当晚占房订单或 null。counts 以这五种状态统计间数，另列 dirty 脏房数。脏净、维修、保留沿用当前房间设置。
+- arrivals 为当日未入住的预抵订单 ID，departures 为当日尚未离店的预离订单 ID，staying 为当晚在住房单 ID。已退房记录按实际入住日期和退房日期复算。
+- breakfast 含 expected 应供、used 已核销、remaining 剩余份数。housekeeping[] 每位保洁员一行，列出 cleanerId、name、assigned 当日派单、completed 当日完工和 pending 截至当日待处理数。
+
 ## 操作
 
 |动作|请求字段|返回及效果|
 |---|---|---|
+|room.save|name、type、building、price，可选 id|新增房间，或按 id 更新指定字段。房号不可重复，已订或在住房仅允许改基础价|
 |room.checkIn|orderId|预订变在住|
-|room.checkOut|orderId|付清后离店，房间转脏|
-|room.cancel|orderId|未付款预订取消；住客限本人|
+|room.checkOut|orderId|付清或企业签单后离店，房间转脏|
+|room.cancel|orderId|未付款预订取消，住客限本人|
 |room.status|roomId、status|变更房态|
 |room.rate|roomIds、start、end、price，可选 weekdays 如 [5,6]|批量改价，返回 count|
 |room.channel|roomIds、start、end、channel、open（布尔值）|单渠道开关房，返回 count|
@@ -33,7 +42,9 @@
 |room.withdraw|ownerId、amount|申请提现 pending，冻结对应可用余额，无外部打款|
 |room.audit|start、end，可选 kinds 如 ["stay","dining"]|按业态逐日夜审，默认全业态，返回新增审计记录|
 
-# 住宿验收
+房价和渠道范围单次最多 366 天。夜审单次最多 90 天，只审已结束的营业日。订单数和下单额采用上海下单日，排除取消单。房费按 roomTotal 计入住宿，挂房消费计入各自业态。实收按收款单的业态和到账日期统计，企业签单待结算时不计入实收。房东按退房时的房费分成，预售券按房价比例分摊，挂房消费不参加分成。
+
+## 住宿验收
 
 以门店营业日为准。入住日计费，离店日不计费。测试使用独立样本，检查动作后的订单、房间、房务、房东、早餐和夜审记录。
 
@@ -48,3 +59,5 @@
 |S07|设置房东分成，结账后申请提现|只分摊所属房间，重复离店不重复入账，超额申请失败，申请不会发起真实转账|
 |S08|选择多个营业日和业态夜审|时间和业态分开汇总，重复夜审不新增重复记录，未来营业日不可审|
 |S09|预售券抵扣住宿及撤销|抵扣只生效一次，取消符合条件的订单归还券，不能跨客户挪用|
+|S10|新建房间，按房号维护楼栋、房型和基础价|重名或改变已有包栋范围失败，后续改价不影响历史预订|
+|S11|按日期查预抵、预离、在住、早餐和房务|离店日不占当晚库存，退房后仍能读到过去房晚，保洁跨日完工按完成日登记|

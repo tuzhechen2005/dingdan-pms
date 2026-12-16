@@ -5,7 +5,7 @@
 开发地址 http://127.0.0.1:3789 。所有请求 JSON，GET /api/state 及 POST /api/actions/动作名 （含点，例如 room.book），请求头 Authorization 为 Bearer demo-staff 或 Bearer demo-guest 。demo-guest 对应 customerId 为 c1。POST 体直接传参数对象，可附 Idempotency-Key 标头避免重复提交。成功 {ok:true,data:全量最新角色视图,result:动作结果或null}，失败 4xx {ok:false,error:中文原因}。GET /api/reports?start=YYYY-MM-DD&end=YYYY-MM-DD （含首尾，员工可用）返回 {ok:true,data:报表}。所有金额为人民币元，折扣为 0.9 表示九折。日期为 YYYY-MM-DD，时间戳 ISO 字符串，门店按上海时区。测试支付只记账，无真实资金往来。详见 stay.md、trade.md、crm.md。
 
 data 公共字段 revision, today, role ('staff'|'guest'), customerId (员工为 null), store:{name,address,phone}, orders:[], payments:[], logs:[], customers:[], companies:[], channels:[] (字符串)。各模块额外字段见分册。
-订单 {id,kind:'stay'|'dining'|'shop'|'activity'|'venue'|'package',title,status:'reserved'|'active'|'completed'|'cancelled',total,paid,paymentStatus:'unpaid'|'paid'|'attached'|'credit',createdAt,customerId,guest,phone,channel,note, ...业务字段}。房账子单有 roomOrderId，父单 total 含子单。到账前不得退房。通用收款 POST order.pay {orderId,method:'cash'|'wechat'|'alipay'|'qr'|'balance'|'points'|'credit',companyId?,couponId?}，order.quote 同参只报价。预订时产生全额未支付订单。客端不可现金、挂企业、收款码，外部支付方式为本机模拟。普通订单筛选可用 GET /api/orders?kind=&status=&start=&end=&channel=，返回 {ok:true,data:订单数组}。
+订单 {id,kind:'stay'|'dining'|'shop'|'activity'|'venue'|'package',title,status:'reserved'|'active'|'completed'|'cancelled',total,paid,paymentStatus:'unpaid'|'paid'|'attached'|'credit',createdAt,customerId,guest,phone,channel,note, ...业务字段}。房账子单有 roomOrderId，父单 total 含子单。付清或企业签单后方可退房。通用收款 POST order.pay {orderId,method:'cash'|'wechat'|'alipay'|'qr'|'balance'|'points'|'credit',companyId?,couponId?}，order.quote 同参只报价。预订时产生全额未支付订单。客端不可现金、挂企业、收款码，外部支付方式为本机模拟。普通订单筛选可用 GET /api/orders?kind=&status=&start=&end=&channel=，返回 {ok:true,data:订单数组}。
 
 ## 后端开发契约
 
@@ -17,3 +17,7 @@ data 公共字段 revision, today, role ('staff'|'guest'), customerId (员工为
 - order.quote 返回 result 为 {due,discount,pointsUsed,couponId}。order.pay 返回 result 为更新后的订单，order.paymentMethod 为收款方式，order.paymentDiscount 为本次结算减免，原价保存在 total 中。挂房子单维持 attached，通过 roomOrderId 找到结算主体。企业签单为 credit，按单核销后为 paid。房单允许签单后离店。
 - GET /api/reports 的 data 为 {start,end,orderCount,cancelledCount,sales,received,receivable,unpaid,occupancy,byKind,byChannel,byMethod,byDay}。occupancy 为已占用房晚占比百分数（0–100）。byKind、byChannel、byMethod、byDay 均为数组，每项 {name,count,amount}，前三者依次为业态枚举、渠道中文、支付方式枚举，byDay 按日期。业态、渠道按有效订单原始消费统计，支付方式和日期按实际收款统计。房账子单只计一次。未指定日期默认今日。
 - 第三方渠道可设独立库存。开发环境可用员工动作 channel.import {externalId,channel,roomIds,checkIn,checkOut,guest,phone} 录入渠道订单，重复渠道单号防重。channel.cancel {externalId,channel} 撤单。员工可读 data.channelOrders[] {externalId,channel,orderId}。渠道联调使用本地适配接口，不连接外部商户。
+
+- GET /api/daily?date=YYYY-MM-DD 仅员工查询单日与远期房情，省略日期为当日。data.daily 也提供当日摘要。见 [住宿分册](stay.md)。
+- POST 可带 If-Match 标头，值为上次读取的 revision 数字。冲突返回 409。Idempotency-Key 按身份隔离，同参数重放返回初次 result 和最新 data，并标记 replayed。不同操作或参数重用相同键返回 409。order.pay 可携带 expectedDue，试算后金额变化会拒绝扣款。
+- 报表 sales 按原有订单的成交价和下单日汇总，房单仅计 roomTotal，挂房子单计入自己所属的业态。received 包括余额、积分抵款及模拟收款，是经营结算口径，不等于现金流。挂企业账在结清时才计入 received。occupancy 用日期范围内已占房晚除以总可用房晚容量（含保留与维修库存），已退房取实际离店日。
