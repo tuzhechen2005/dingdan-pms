@@ -3,7 +3,8 @@
   <view wx:else class="page page-bar">
     <seg items="{{tabs}}" value="{{kind}}" data-k="kind" bind:change="set" />
     <view wx:if="{{list.length}}" class="panel mt32">
-      <view wx:for="{{list}}" wx:key="id" class="li top">
+      <view wx:for="{{list}}" wx:key="id" class="li">
+          <still name="{{item.name}}" kind="{{kind}}" size="{{104}}" />
         <view class="grow {{item.out?'out':''}}" hover-class="press" data-id="{{item.id}}" bindtap="edit">
           <view class="row g16"><text class="pn">{{item.name}}</text><text wx:if="{{item.zhe}}" class="tag warn">{{item.zhe}}</text></view>
           <view wx:if="{{item.desc}}" class="sub">{{item.desc}}</view>

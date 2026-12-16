@@ -20,7 +20,7 @@
   <block wx:else>
     <view class="row g16 mt24"><view class="pickl grow" hover-class="press" bindtap="pickChannel"><text class="mute s">渠道</text><text class="grow right clip">{{channel}}</text><icon name="down" size="{{26}}" color="#8b9791" /></view><view class="pickl grow" hover-class="press" bindtap="pickCompany"><text class="mute s">协议</text><text class="grow right clip">{{company||'无'}}</text><icon name="down" size="{{26}}" color="#8b9791" /></view></view>
     <view wx:for="{{buildings}}" wx:for-item="b" wx:key="name" class="bl">
-      <view class="between"><view class="row base g16"><text class="song h2">{{b.name}}</text><text class="sub num">空 {{b.free}} / {{b.total}}</text></view><view class="chip {{b.all?'on':b.canAll?'':'dis'}}" data-b="{{b}}" bindtap="whole">包栋</view></view>
+      <view class="between"><view class="row g16"><view class="bl-p"><scene kind="{{b.scene}}" light="day" h="{{64}}" w="{{300}}" /></view><text class="song h2">{{b.name}}</text><text class="sub num">空 {{b.free}} / {{b.total}}</text></view><view class="chip {{b.all?'on':b.canAll?'':'dis'}}" data-b="{{b}}" bindtap="whole">包栋</view></view>
       <view class="rs"><view wx:for="{{b.rooms}}" wx:key="id" class="rm {{item.on?'on':''}} {{item.why?'dis':''}}" data-id="{{item.id}}" data-why="{{item.why}}" bindtap="toggle"><view class="between"><text class="num rm-n">{{item.name}}</text><text class="rm-s">{{item.why||item.hint}}</text></view><view class="rm-t clip">{{item.type}}</view><view class="num rm-p">{{item.price}}</view></view></view>
     </view>
   </block>

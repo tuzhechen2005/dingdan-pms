@@ -1,3 +1,5 @@
 .add { height: 80rpx; padding: 0 28rpx; font-size: 28rpx; }
 .lv { padding: 24rpx 0 12rpx; }
-.cu { display: flex; align-items: center; gap: 20rpx; padding: 26rpx 0; border-bottom: 1rpx solid var(--line); }
+.cu { display: flex; align-items: center; gap: 20rpx; padding: 26rpx; background: #fff; border-radius: 20rpx; box-shadow: var(--lift); margin-bottom: 16rpx; }
+.av { width: 84rpx; height: 84rpx; border-radius: 50%; background: var(--sunk); color: var(--ink2); font-size: 34rpx; display: flex; align-items: center; justify-content: center; flex: none; }
+.av.m { background: var(--wood); color: #eef1ea; }

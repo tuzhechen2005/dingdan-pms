@@ -5,6 +5,7 @@
     <block wx:if="{{tab==='now'}}">
       <view wx:if="{{list.length}}" class="panel mt32">
         <view wx:for="{{list}}" wx:key="id" class="li" hover-class="press" data-id="{{item.id}}" bindtap="move">
+          <still name="{{item.name}}" kind="shop" size="{{88}}" />
           <view class="grow"><view class="clip">{{item.name}}</view><view wx:if="{{!item.stock||item.off}}" class="s {{item.stock?'mute':'due'}}">{{item.stock?'已停售':'缺货，请补货'}}</view></view>
           <view class="num qty {{item.stock?'':'due'}}">{{item.stock}}<text class="s mute"> {{item.unit}}</text></view>
           <icon name="right" size="{{30}}" color="#9ba6a0" />

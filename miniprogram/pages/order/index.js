@@ -4,6 +4,7 @@ const f = require('../../lib/fmt')
 const od = require('../../lib/orders')
 const stay = require('../../lib/stay')
 const qr = require('../../lib/qr')
+const land = require('../../lib/landscape')
 
 page({
   render(s) {
@@ -33,7 +34,7 @@ page({
       const used = (s.breakfasts || []).filter(b => b.orderId === o.id)
       const today = used.filter(b => b.date === s.today).reduce((a, b) => a + b.count, 0)
       Object.assign(v, {
-        rooms: o.roomNames, building: o.building || '', roomTypes: stay.uniq(s.rooms.filter(r => o.roomIds.includes(r.id)).map(r => r.building + ' ' + r.type)).join('、'),
+        rooms: o.roomNames, building: o.building || '', scene: land.ofBuilding((s.rooms.find(r => o.roomIds.includes(r.id)) || {}).building || ''), roomTypes: stay.uniq(s.rooms.filter(r => o.roomIds.includes(r.id)).map(r => r.building + ' ' + r.type)).join('、'),
         in1: f.md(o.checkIn), in2: f.week(o.checkIn), out1: f.md(o.checkOut), out2: f.week(o.checkOut), nights: o.nights,
         lines: o.lines.map(l => ({ id: l.roomId, name: l.name + ' 房', total: f.yuan(l.total), origin: l.originalTotal > l.total ? f.yuan(l.originalTotal) : '' })),
         voucherOff: o.voucherDiscount ? f.yuan(o.voucherDiscount) : '', roomTotal: f.yuan(o.roomTotal),
@@ -52,7 +53,7 @@ page({
     } else {
       const parent = o.roomOrderId && s.orders.find(x => x.id === o.roomOrderId)
       Object.assign(v, {
-        items: o.items.map((i, n) => Object.assign(od.line(i, o), { n })), discount: f.zhe(o.discount), when: o.date ? f.md(o.date) + ' ' + f.week(o.date) + (o.start ? ' ' + o.start : '') + (o.minutes ? '，' + o.minutes + ' 分钟' : '') : '',
+        first: o.items[0] ? o.items[0].name : '', items: o.items.map((i, n) => Object.assign(od.line(i, o), { n })), discount: f.zhe(o.discount), when: o.date ? f.md(o.date) + ' ' + f.week(o.date) + (o.start ? ' ' + o.start : '') + (o.minutes ? '，' + o.minutes + ' 分钟' : '') : '',
         parent: parent ? { id: parent.id, t: parent.roomNames.join('、') + ' 房 · ' + parent.guest } : null,
         code: open && !o.verifiedAt && o.status !== 'completed' ? o.code : '', codeA: o.code ? o.code.slice(0, 3) : '', codeB: o.code ? o.code.slice(3) : '', verified: f.stamp(o.verifiedAt)
       })

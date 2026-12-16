@@ -2,6 +2,7 @@ const { page } = require('../../lib/page')
 const store = require('../../lib/store')
 const f = require('../../lib/fmt')
 const stay = require('../../lib/stay')
+const land = require('../../lib/landscape')
 
 page({
   data: { checkIn: '', checkOut: '', picked: [], building: '', type: '', f: { guest: '', phone: '', group: '', note: '', voucher: '' }, breakfast: 0, customerId: '', companyId: '', channel: '前台', more: false, lost: '', quote: null, qerr: '', quoting: false },
@@ -43,7 +44,7 @@ page({
       const free = rs.filter(r => !why[r.id])
       const all = d.building === b
       return {
-        name: b, free: free.length, total: rs.length, canAll: free.length === rs.length, all,
+        name: b, scene: land.ofBuilding(b), free: free.length, total: rs.length, canAll: free.length === rs.length, all,
         rooms: rs.map(r => ({ id: r.id, name: r.name, type: r.type, why: why[r.id], hint: stay.leaving(s, r, checkIn) ? '待退房' : r.status === 'dirty' && checkIn === s.today ? '待洁' : '', on: all || picked.includes(r.id), price: f.yuan(stay.priceSpan(s, r, checkIn, checkOut) / n) }))
       }
     })

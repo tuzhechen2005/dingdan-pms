@@ -1,1 +1,2 @@
 .no { width: 104rpx; font-size: 38rpx; flex: none; }
+.bl-p { width: 88rpx; height: 64rpx; border-radius: 12rpx; overflow: hidden; flex: none; }

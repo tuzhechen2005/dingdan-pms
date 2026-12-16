@@ -20,7 +20,7 @@ tab({
         this.setData({ bars, week: f.yuan(w.received) })
       }, () => this.setData({ bars: [], week: '' }))
       store.get('/api/reports?start=' + s.today + '&end=' + s.today).then(r => this.setData({
-        r: { received: f.yuan(r.received), sales: f.yuan(r.sales), unpaid: f.yuan(r.unpaid), occ: Math.round(r.occupancy), n: r.orderCount }
+        r: { received: f.yuan(r.received), sales: f.yuan(r.sales), unpaid: f.yuan(r.unpaid), occ: Math.round(r.occupancy * 10) / 10, n: r.orderCount }
       }), () => { this._key = ''; this.setData({ r: null }) })
     }
     const d = s.daily || {}

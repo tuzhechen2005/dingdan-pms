@@ -37,7 +37,7 @@
     <view class="pad sec-h"><text class="song ttl">住在哪一处</text><view class="link lk" bindtap="find">全部房型</view></view>
     <scroll-view scroll-x class="hs" enhanced show-scrollbar="{{false}}">
       <view wx:for="{{houses}}" wx:key="name" class="hs-i" hover-class="press" bindtap="find">
-        <view class="hs-p"><scene kind="{{item.scene}}" h="{{360}}" w="{{520}}" light="{{light}}" /></view>
+        <view class="hs-p"><scene kind="{{item.scene}}" h="{{360}}" w="{{520}}" light="{{light==='night'?'dusk':light}}" /></view>
         <view class="between base mt16"><text class="song hs-n">{{item.name}}</text><text class="num s ink2">{{item.price}} 起</text></view>
         <view class="sub clip">{{item.types}}</view>
         <view class="s {{item.left?'wood':'mute'}}">{{item.left?inText+'尚有 '+item.left+' 间':'这天住满了'}}</view>
@@ -48,7 +48,7 @@
   <view class="pad sec">
     <view class="sec-h"><text class="song ttl">今天可以做的事</text><view class="link lk" bindtap="explore">全部</view></view>
     <view wx:for="{{picks}}" wx:key="id" class="pk" hover-class="press" data-kind="{{item.kind}}" data-id="{{item.id}}" bindtap="openPick">
-      <text class="pk-t">{{item.tag}}</text>
+      <still name="{{item.name}}" kind="{{item.kind}}" size="{{112}}" />
       <view class="grow"><view class="pk-n">{{item.name}}</view><view class="sub">{{item.desc}}</view></view>
       <view class="num none">{{item.price}}<text class="s mute">/{{item.unit}}</text></view>
     </view>

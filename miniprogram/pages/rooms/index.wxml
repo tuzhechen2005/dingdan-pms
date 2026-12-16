@@ -2,7 +2,7 @@
   <empty wx:if="{{guest}}" title="这里是员工工作区" desc="请在设置中切换到员工身份" />
   <view wx:else class="page page-bar">
     <view wx:for="{{groups}}" wx:key="name" class="sec">
-      <view class="sec-h"><view class="song h2">{{item.name}}</view><view class="s mute"><text class="num">{{item.rooms.length}}</text> 间</view></view>
+      <view class="sec-h"><view class="row g16"><view class="bl-p"><scene kind="{{item.scene}}" light="day" h="{{64}}" w="{{300}}" /></view><text class="song h2">{{item.name}}</text></view><view class="s mute"><text class="num">{{item.rooms.length}}</text> 间</view></view>
       <view class="panel">
         <view wx:for="{{item.rooms}}" wx:for-item="r" wx:key="id" class="li" hover-class="press" data-id="{{r.id}}" bindtap="tap">
           <view class="num no">{{r.name}}</view>

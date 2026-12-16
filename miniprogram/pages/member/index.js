@@ -22,7 +22,7 @@ page({
     const fromWho = from && s.customers.find(x => x.id === from.customerId)
     const dead = x => x.usedOrderId ? '已使用' : x.end < s.today ? '已过期' : ''
     return {
-      c: { id: c.id, name: c.name, phone: c.phone, tags: c.tags, level: c.level, levelName: lv ? lv.name : '', zhe: f.zhe(c.discount), card: c.cardNo, balance: f.yuan(c.balance), points: c.points, spent: f.yuan(c.spent) },
+      c: { id: c.id, name: c.name, av: c.name.slice(0, 1), phone: c.phone, tags: c.tags, level: c.level, levelName: lv ? lv.name : '', zhe: f.zhe(c.discount), card: c.cardNo, balance: f.yuan(c.balance), points: c.points, spent: f.yuan(c.spent) },
       next: next ? { text: '再消费 ' + f.yuan(Math.max(0, next.threshold - c.spent)) + ' 自动升' + next.name, pct: Math.min(100, Math.round(c.spent / next.threshold * 100)) } : null,
       orders: orders.map(od.card),
       tickets: s.coupons.filter(own).map(x => ({ id: x.id, name: x.name, face: face(x), sub: (x.minSpend ? '满 ' + f.yuan(x.minSpend) + '，' : '') + f.md(x.end) + '前', dead: dead(x), order: x.usedOrderId || '' }))

@@ -1,4 +1,4 @@
-.card { position: relative; height: 380rpx; border-radius: 16rpx; overflow: hidden; margin-top: 8rpx; color: #eef0e6; background: #22332f; }
+.card { position: relative; height: 380rpx; border-radius: 24rpx; overflow: hidden; margin-top: 8rpx; box-shadow: 0 16rpx 48rpx rgba(29, 39, 35, .16); color: #eef0e6; background: #22332f; }
 .card-bg { position: absolute; left: 0; right: 0; top: 0; opacity: .75; }
 .card-in { position: relative; height: 100%; padding: 36rpx; display: flex; flex-direction: column; }
 .cd-n { font-size: 44rpx; line-height: 1.3; }
@@ -12,8 +12,8 @@
 .ttl { font-size: 36rpx; }
 .stamps { display: flex; gap: 20rpx; }
 .sp { flex: 1; min-width: 0; text-align: center; }
-.sp-c { border-radius: 10rpx; overflow: hidden; opacity: .3; filter: grayscale(1); }
+.sp-c { border-radius: 18rpx; overflow: hidden; opacity: .3; filter: grayscale(1); }
 .sp.on .sp-c { opacity: 1; filter: none; }
 .sp-n { font-size: 28rpx; margin-top: 12rpx; color: var(--ink3); }
 .sp.on .sp-n { color: var(--ink); }
-.or { display: flex; align-items: center; gap: 24rpx; padding: 26rpx 0; border-bottom: 1rpx solid var(--line); }
+.or { display: flex; align-items: center; gap: 22rpx; padding: 26rpx; margin-top: 16rpx; background: #fff; border-radius: 20rpx; box-shadow: var(--lift); }

@@ -19,7 +19,7 @@ page({
     return {
       denied: false, total: s.customers.length,
       levels: [{ value: '', label: '全部' }].concat(s.memberLevels.map(l => ({ value: l.level, label: l.name + ' ' + s.customers.filter(c => c.level === l.level).length }))),
-      rows: rows.map(c => ({ id: c.id, name: c.name, phone: c.phone, levelName: name[c.level], member: c.level > 0, tags: c.tags, spent: f.yuan(c.spent), balance: c.level ? f.yuan(c.balance) : '' }))
+      rows: rows.map(c => ({ id: c.id, name: c.name, av: c.name.slice(0, 1), phone: c.phone, levelName: name[c.level], member: c.level > 0, tags: c.tags, spent: f.yuan(c.spent), balance: c.level ? f.yuan(c.balance) : '' }))
     }
   },
   input(e) { this.setData({ q: e.detail.value }); this.update() },

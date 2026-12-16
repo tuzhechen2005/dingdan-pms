@@ -8,7 +8,7 @@
   <block wx:if="{{service}}">
     <block wx:if="{{p}}">
       <view class="sv">
-        <view class="between top"><view class="grow"><view class="song sv-n">{{p.name}}</view><view class="sub">{{p.desc}}</view></view><view wx:if="{{!guest||list.length>1}}" class="link" bindtap="unpick">换一个</view></view>
+        <view class="row top g24"><still name="{{p.name}}" kind="{{kind}}" size="{{136}}" /><view class="grow"><view class="song sv-n">{{p.name}}</view><view class="sub">{{p.desc}}</view></view><view wx:if="{{!guest||list.length>1}}" class="link" bindtap="unpick">换一个</view></view>
         <view wx:if="{{!guest}}" class="chips mt24"><view class="chip {{direct?'':'on'}}" data-v="{{0}}" bindtap="setDirect">预约</view><view class="chip {{direct?'on':''}}" data-v="{{1}}" bindtap="setDirect">现在就用</view></view>
         <view class="panel mt24">
           <block wx:if="{{!direct||guest}}">
@@ -26,12 +26,13 @@
         </view>
       </view>
     </block>
-    <view wx:else class="menu"><view wx:for="{{list}}" wx:key="id" class="mi {{item.out?'out':''}}" hover-class="press" data-id="{{item.id}}" data-out="{{item.out}}" bindtap="pickP"><view class="grow"><view class="mi-h"><text class="mi-n">{{item.name}}</text><view class="ld" /><text class="num mi-p">{{item.price}}</text><text class="s mute">/{{item.unit}}</text></view><view class="sub mi-d">{{item.desc}}</view></view><text wx:if="{{item.out}}" class="tag">停订</text><icon wx:else name="right" size="{{32}}" color="#8b9791" /></view></view>
+    <view wx:else class="menu"><view wx:for="{{list}}" wx:key="id" class="mi {{item.out?'out':''}}" hover-class="press" data-id="{{item.id}}" data-out="{{item.out}}" bindtap="pickP"><still name="{{item.name}}" kind="{{kind}}" size="{{112}}" /><view class="grow"><view class="mi-n">{{item.name}}</view><view class="sub mi-d">{{item.desc}}</view><view class="mi-h"><text class="num mi-p">{{item.price}}</text><text class="s mute">/{{item.unit}}</text></view></view><text wx:if="{{item.out}}" class="tag">停订</text><icon wx:else name="right" size="{{32}}" color="#8b9791" /></view></view>
   </block>
 
   <view wx:elif="{{step==='menu'}}" class="menu">
     <view wx:for="{{list}}" wx:key="id" class="mi {{item.out?'out':''}}">
-      <view class="grow"><view class="mi-h"><text class="mi-n">{{item.name}}</text><view class="ld" /><text class="num mi-p">{{item.price}}</text><text class="s mute">/{{item.unit}}</text></view><view class="sub mi-d"><text wx:if="{{item.origin}}" class="strike num">{{item.origin}}</text><text wx:if="{{item.off}}" class="due"> {{item.off}} </text>{{item.desc}}<text wx:if="{{item.weighted&&!item.desc}}">按重量计价</text><text wx:if="{{item.low}}" class="due"> {{item.low}}</text></view></view>
+      <still name="{{item.name}}" kind="{{kind}}" size="{{112}}" />
+      <view class="grow"><view class="mi-n">{{item.name}}</view><view class="sub mi-d"><text wx:if="{{item.origin}}" class="strike num">{{item.origin}}</text><text wx:if="{{item.off}}" class="due"> {{item.off}} </text>{{item.desc}}<text wx:if="{{item.weighted&&!item.desc}}">按重量计价</text><text wx:if="{{item.low}}" class="due"> {{item.low}}</text></view><view class="mi-h"><text class="num mi-p">{{item.price}}</text><text class="s mute">/{{item.unit}}</text></view></view>
       <text wx:if="{{item.out}}" class="tag">{{item.outText}}</text>
       <view wx:else class="step"><block wx:if="{{item.n}}"><view class="step-b" data-id="{{item.id}}" data-d="-1" bindtap="add" aria-label="减少"><icon name="minus" size="{{28}}" color="#2b4a40" /></view><view class="step-n">{{item.n}}</view></block><view class="step-b {{item.n?'':'solid'}}" data-id="{{item.id}}" data-d="1" bindtap="add" aria-label="加一份"><icon name="plus" size="{{28}}" color="{{item.n?'#2b4a40':'#ffffff'}}" w="{{2}}" /></view></view>
     </view>

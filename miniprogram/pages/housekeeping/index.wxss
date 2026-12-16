@@ -1,4 +1,4 @@
-.flow { display: flex; padding: 24rpx 0 8rpx; }
+.flow { display: flex; padding: 28rpx; background: #fff; border-radius: 20rpx; box-shadow: var(--lift); }
 .fl { flex: 1; padding-left: 28rpx; border-left: 1rpx solid #c5ccc5; }
 .fl:first-child { border-left: 0; padding-left: 0; }
 .fn { font-size: 64rpx; line-height: 1.1; }

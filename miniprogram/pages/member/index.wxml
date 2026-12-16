@@ -1,7 +1,8 @@
 <pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
 <empty wx:if="{{!c}}" title="找不到这位客户" desc="返回客户列表重新选择" />
 <view wx:else class="page page-bar">
-  <view class="between top">
+  <view class="row top g24">
+    <view class="song av {{c.level?'m':''}}">{{c.av}}</view>
     <view class="grow"><view class="row g16 base"><text class="h1">{{c.name}}</text><text class="sub">{{c.levelName}}<block wx:if="{{c.zhe}}"> · {{c.zhe}}</block></text></view><view class="num wood ph1" bindtap="call">{{c.phone}}</view></view>
     <view class="link" bindtap="edit">编辑</view>
   </view>

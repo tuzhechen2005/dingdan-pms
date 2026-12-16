@@ -62,8 +62,8 @@ page({
       prepaid: !r.orderCount && !r.received && (r.recharged > 0 || r.voucherIssued > 0) ? '没有订单，另有' + [r.recharged > 0 ? '充值 ' + f.yuan(r.recharged) : '', r.voucherIssued > 0 ? '售券 ' + f.yuan(r.voucherIssued) : ''].filter(Boolean).join('、') : '',
       bars: bars.map(x => ({ id: x.id, x: x.x, full: x.full, amount: f.yuan(x.v), h: max > 0 ? Math.max(x.v > 0 ? 2 : 0, Math.round(x.v / max * 100)) : 0 })), hasBars: max > 0,
       owed: [row('本期未付', r.unpaid), row('本期企业挂账', r.receivable), row('全店累计未付', r.outstandingUnpaid), row('全店累计挂账', r.outstandingCredit)],
-      other: [row('会员与企业充值', r.recharged, '不计入营业额'), row('预售券售出', r.voucherIssued, '不计入营业额'), row('预售券核销', r.voucherRedeemed), row('结算减免', r.paymentDiscount, '券与会员折扣'), row('分销佣金', r.commission, '待门店兑付')],
-      kinds: share(r.byKind, k => f.KIND[k] || k), channels: share(r.byChannel, k => k || '未注明'), methods: share(r.byMethod, k => f.METHOD[k] || k)
+      other: [row('会员与企业充值', r.recharged, '不计入营业额'), row('预售券售出', r.voucherIssued, '不计入营业额'), row('预售券核销', r.voucherRedeemed, '本期房单已抵扣'), row('未使用预售券', r.voucherOutstanding, '全店当前有效面额'), row('结算减免', r.paymentDiscount, '券与会员折扣'), row('分销佣金', r.commission, '待门店兑付')],
+      kinds: share(r.byKind, k => f.KIND[k] || k), channels: share(r.byChannel, k => k || '未注明'), channelsIn: share(r.byChannelReceived || [], k => k || '未注明'), methods: share(r.byMethod, k => f.METHOD[k] || k)
     }
   },
   pickRange(e) {

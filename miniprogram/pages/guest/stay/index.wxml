@@ -5,13 +5,13 @@
     <view class="right"><view class="sub">离店 {{outWeek}}</view><view class="dd">{{outText}}</view></view>
   </view>
   <view wx:for="{{houses}}" wx:for-item="h" wx:key="name" class="hs">
-    <view class="pic"><scene kind="{{h.scene}}" h="{{300}}" /></view>
-    <view class="between base mt24"><text class="song ttl">{{h.name}}</text><view wx:if="{{h.whole}}" class="link num" data-b="{{h.name}}" bindtap="book">包下整栋 {{h.whole}}</view></view>
+    <view class="pic"><scene kind="{{h.scene}}" h="{{320}}" light="day" /></view>
+    <view class="hb"><view class="between base"><text class="song ttl">{{h.name}}</text><view wx:if="{{h.whole}}" class="link num" data-b="{{h.name}}" bindtap="book">包下整栋 {{h.whole}}</view></view>
     <view wx:for="{{h.types}}" wx:key="name" class="ty" hover-class="press" data-t="{{item.name}}" data-from="{{h.name}}" data-left="{{item.left}}" bindtap="book">
       <view class="grow"><view class="ty-n">{{item.name}}</view><view class="s {{item.left===1?'due':'mute'}}">{{item.left?(item.left===1?'最后 1 间':'尚有 '+item.left+' 间'):'这几天住满了'}}</view></view>
       <view class="right none"><view class="num pr">{{item.price}}<text class="s mute"> /晚</text></view><view wx:if="{{item.origin}}" class="s mute num"><text class="strike">{{item.origin}}</text> 会员价</view></view>
       <view class="btn sm {{item.left?'':'off'}}">预订</view>
-    </view>
+    </view></view>
   </view>
 </view>
 <date-range id="dates" />

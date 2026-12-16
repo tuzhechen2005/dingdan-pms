@@ -5,29 +5,34 @@
   <view wx:if="{{err}}" class="notice warn mt24" bindtap="refetch">{{err}}，点此重试</view>
   <block wx:if="{{r}}">
     <view class="{{fetching?'dim':''}}">
-      <view class="sub mt32">{{spanText}} 实收</view>
-      <view class="num big">{{r.received}}</view>
-      <view class="fig">
-        <view class="grow"><view class="num fig-n">{{r.sales}}</view><view class="sub">营业额</view></view>
-        <view class="grow"><view class="num fig-n">{{r.occ}}%</view><view class="sub">入住率</view></view>
-        <view class="grow"><view class="num fig-n">{{r.orders}}</view><view class="sub">订单<block wx:if="{{r.cancelled}}">，另取消 {{r.cancelled}}</block></view></view>
-      </view>
+      <view class="deep rp mt24"><view class="deep-bg"><scene kind="band" light="forest" h="{{400}}" /></view><view class="deep-in">
+        <view class="sub">{{spanText}} 实收</view>
+        <view class="num big">{{r.received}}</view>
+        <view class="sub">按到账日</view>
+        <view class="fig">
+          <view class="grow"><view class="num fig-n">{{r.sales}}</view><view class="sub">营业额，按下单日</view></view>
+          <view class="none"><view class="num fig-n">{{r.occ}}%</view><view class="sub">入住率</view></view>
+          <view class="none"><view class="num fig-n">{{r.orders}}</view><view class="sub">订单<block wx:if="{{r.cancelled}}">，另取消 {{r.cancelled}}</block></view></view>
+        </view>
+      </view></view>
 
       <view wx:if="{{r.bars.length}}" class="sec">
         <view class="sec-h"><text class="sec-t">每日实收</text><block wx:for="{{r.bars}}" wx:key="id"><text wx:if="{{item.id===day}}" class="sub num">{{item.full}} <text class="b ink">{{item.amount}}</text></text></block></view>
-        <view wx:if="{{r.hasBars}}" class="ch"><view wx:for="{{r.bars}}" wx:key="id" class="ch-c" data-id="{{item.id}}" bindtap="pickDay" aria-label="{{item.full}} {{item.amount}}"><view class="ch-a"><view class="ch-b {{day===item.id?'on':''}}" style="height:{{item.h}}%" /></view><text class="num ch-x">{{item.x}}</text></view></view>
+        <view wx:if="{{r.hasBars}}" class="ch panel-p"><view wx:for="{{r.bars}}" wx:key="id" class="ch-c" data-id="{{item.id}}" bindtap="pickDay" aria-label="{{item.full}} {{item.amount}}"><view class="ch-a"><view class="ch-b {{day===item.id?'on':''}}" style="height:{{item.h}}%" /></view><text class="num ch-x">{{item.x}}</text></view></view>
         <view wx:else class="sub">这段时间还没有收款</view>
       </view>
 
       <view wx:if="{{r.prepaid}}" class="notice mt24 num">{{r.prepaid}}</view>
       <empty wx:if="{{r.empty}}" title="这段时间没有生意" desc="换个日期看看" />
 
-      <view wx:if="{{r.kinds.length}}" class="sec"><view class="sec-h"><text class="sec-t">业态</text><text class="sub">按营业额</text></view>
-        <view wx:for="{{r.kinds}}" wx:key="key" class="sh"><view class="between"><text>{{item.name}} <text class="s mute num">{{item.count}} 单</text></text><text class="num">{{item.amount}} <text class="s mute">{{item.pct}}%</text></text></view><view class="sh-l"><view class="sh-i" style="width:{{item.pct}}%" /></view></view></view>
-      <view wx:if="{{r.channels.length}}" class="sec"><view class="sec-h"><text class="sec-t">渠道</text><text class="sub">按营业额</text></view>
-        <view wx:for="{{r.channels}}" wx:key="key" class="sh"><view class="between"><text>{{item.name}} <text class="s mute num">{{item.count}} 单</text></text><text class="num">{{item.amount}} <text class="s mute">{{item.pct}}%</text></text></view><view class="sh-l"><view class="sh-i" style="width:{{item.pct}}%" /></view></view></view>
-      <view wx:if="{{r.methods.length}}" class="sec"><view class="sec-h"><text class="sec-t">付款方式</text><text class="sub">按实收</text></view>
-        <view wx:for="{{r.methods}}" wx:key="key" class="sh"><view class="between"><text>{{item.name}} <text class="s mute num">{{item.count}} 笔</text></text><text class="num">{{item.amount}} <text class="s mute">{{item.pct}}%</text></text></view><view class="sh-l"><view class="sh-i" style="width:{{item.pct}}%" /></view></view></view>
+      <view wx:if="{{r.kinds.length}}" class="sec"><view class="sec-h"><text class="sec-t">业态</text><text class="sub">按营业额</text></view><view class="panel-p">
+        <view wx:for="{{r.kinds}}" wx:key="key" class="sh"><view class="between"><text>{{item.name}} <text class="s mute num">{{item.count}} 单</text></text><text class="num">{{item.amount}} <text class="s mute">{{item.pct}}%</text></text></view><view class="sh-l"><view class="sh-i" style="width:{{item.pct}}%" /></view></view></view></view>
+      <view wx:if="{{r.channels.length}}" class="sec"><view class="sec-h"><text class="sec-t">渠道订单额</text><text class="sub">按下单日，含未收</text></view><view class="panel-p">
+        <view wx:for="{{r.channels}}" wx:key="key" class="sh"><view class="between"><text>{{item.name}} <text class="s mute num">{{item.count}} 单</text></text><text class="num">{{item.amount}} <text class="s mute">{{item.pct}}%</text></text></view><view class="sh-l"><view class="sh-i" style="width:{{item.pct}}%" /></view></view></view></view>
+      <view wx:if="{{r.channelsIn.length}}" class="sec"><view class="sec-h"><text class="sec-t">渠道实收</text><text class="sub">按到账日，只算已收</text></view><view class="panel-p">
+        <view wx:for="{{r.channelsIn}}" wx:key="key" class="sh"><view class="between"><text>{{item.name}} <text class="s mute num">{{item.count}} 笔</text></text><text class="num">{{item.amount}} <text class="s mute">{{item.pct}}%</text></text></view><view class="sh-l"><view class="sh-i" style="width:{{item.pct}}%" /></view></view></view></view>
+      <view wx:if="{{r.methods.length}}" class="sec"><view class="sec-h"><text class="sec-t">付款方式</text><text class="sub">按实收</text></view><view class="panel-p">
+        <view wx:for="{{r.methods}}" wx:key="key" class="sh"><view class="between"><text>{{item.name}} <text class="s mute num">{{item.count}} 笔</text></text><text class="num">{{item.amount}} <text class="s mute">{{item.pct}}%</text></text></view><view class="sh-l"><view class="sh-i" style="width:{{item.pct}}%" /></view></view></view></view>
 
       <view class="sec"><view class="sec-h"><text class="sec-t">还没收回来的</text></view><view class="panel-p"><view wx:for="{{r.owed}}" wx:key="name" class="kv"><text class="k">{{item.name}}</text><text class="v num">{{item.v}}</text></view></view></view>
       <view class="sec"><view class="sec-h"><text class="sec-t">其他往来</text></view><view class="panel-p"><view wx:for="{{r.other}}" wx:key="name" class="kv"><text class="k">{{item.name}}<text wx:if="{{item.note}}" class="s mute"> {{item.note}}</text></text><text class="v num">{{item.v}}</text></view></view></view>

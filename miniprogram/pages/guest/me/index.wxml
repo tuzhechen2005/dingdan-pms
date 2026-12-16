@@ -1,6 +1,6 @@
 <view wx:if="{{load==='ok'}}" class="pad">
   <view wx:if="{{me}}" class="card" hover-class="press" data-url="/pages/wallet/index{{me.level?'':'?join=1'}}" bindtap="go">
-    <view class="card-bg"><scene kind="pine" light="night" h="{{380}}" /></view>
+    <view class="card-bg"><scene kind="pine" light="forest" h="{{380}}" /></view>
     <view class="card-in">
       <view class="between"><text class="song cd-n">{{me.name}}</text><text class="cd-l">{{me.level?me.levelName:'尚未入会'}}</text></view>
       <view class="grow" />
@@ -21,6 +21,7 @@
     <view class="sec-h"><text class="song ttl">我的订单</text></view>
     <seg items="{{filters}}" value="{{filter}}" bind:change="pick" />
     <view wx:for="{{rows}}" wx:key="id" class="or" hover-class="press" data-url="/pages/order/index?id={{item.id}}" bindtap="go">
+      <view class="ico {{item.kind==='stay'?'reserved':''}}"><icon name="{{item.icon}}" size="{{38}}" color="{{item.kind==='stay'?'#35617a':'#2b4a40'}}" /></view>
       <view class="grow"><view class="row g16"><text class="b clip">{{item.kind==='stay'?'住宿':item.title}}</text><text class="tag {{item.status}}">{{item.statusText}}</text></view><view class="sub num clip">{{item.sub}}</view></view>
       <view class="right none"><view class="num">{{item.total}}</view><view class="s {{item.due?'due':'mute'}}">{{item.payText}}</view></view>
     </view>

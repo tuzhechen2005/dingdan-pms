@@ -7,6 +7,7 @@
   </view>
   <scroll-view scroll-x class="chips-x lv" enhanced show-scrollbar="{{false}}"><view wx:for="{{levels}}" wx:key="value" class="chip num {{level===item.value?'on':''}}" data-v="{{item.value}}" bindtap="pickLevel">{{item.label}}</view></scroll-view>
   <view wx:for="{{rows}}" wx:key="id" class="cu" hover-class="press" data-id="{{item.id}}" bindtap="open">
+    <view class="song av {{item.member?'m':''}}">{{item.av}}</view>
     <view class="grow">
       <view class="row g16"><text class="h2 clip">{{item.name}}</text><text class="tag {{item.member?'woods':''}}">{{item.levelName}}</text></view>
       <view class="sub num">{{item.phone}}</view>

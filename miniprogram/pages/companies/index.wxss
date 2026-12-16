@@ -1,5 +1,5 @@
 .sum { font-size: 64rpx; line-height: 1.25; }
-.co { margin-top: 32rpx; padding-top: 24rpx; border-top: 1rpx solid #c9d0c8; }
+.co { margin-top: 32rpx; padding: 28rpx 28rpx 0; background: #fff; border-radius: 20rpx; box-shadow: var(--lift); }
 .mt { height: 10rpx; border-radius: 5rpx; background: #dbe0d9; margin: 24rpx 0 12rpx; overflow: hidden; }
 .mt-i { height: 100%; background: var(--wood); }
 .mt-i.hot { background: var(--due); }

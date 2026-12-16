@@ -5,10 +5,10 @@
     <seg items="{{tabs}}" value="{{area}}" data-k="area" bind:change="set" />
     <view wx:for="{{groups}}" wx:key="d" class="sec">
       <view class="row base g16"><text class="song h2">{{item.name}}</text><text class="sub">{{item.sub}}</text></view>
-      <view wx:for="{{item.rows}}" wx:for-item="r" wx:key="id" class="lg">
+      <view class="panel mt16"><view wx:for="{{item.rows}}" wx:for-item="r" wx:key="id" class="lg">
         <text class="num mute at">{{r.at}}</text>
         <view class="grow"><view class="b">{{r.name}}<text wx:if="{{r.guest}}" class="s mute">　住客操作</text></view><view class="ink2 tx">{{r.text}}</view></view>
-      </view>
+      </view></view>
     </view>
     <empty wx:if="{{!groups.length}}" title="没有符合的记录" desc="换个关键词，或切换到「全部」" />
     <view wx:if="{{more}}" class="sub" style="text-align:center;padding:32rpx">继续上滑查看更早</view>

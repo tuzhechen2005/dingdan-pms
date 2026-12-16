@@ -1,5 +1,6 @@
 const { page } = require('../../lib/page')
 const store = require('../../lib/store')
+const { ofBuilding } = require('../../lib/landscape')
 const { yuan, ROOM } = require('../../lib/fmt')
 
 const open = o => o.kind === 'stay' && (o.status === 'reserved' || o.status === 'active')
@@ -11,7 +12,7 @@ page({
     const groups = []
     s.rooms.forEach(r => {
       let g = groups.find(x => x.name === r.building)
-      if (!g) groups.push(g = { name: r.building, rooms: [] })
+      if (!g) groups.push(g = { name: r.building, scene: ofBuilding(r.building), rooms: [] })
       const orders = s.orders.filter(o => open(o) && o.roomIds.includes(r.id))
       const inhouse = orders.some(o => o.status === 'active')
       g.rooms.push({

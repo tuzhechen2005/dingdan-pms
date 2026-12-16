@@ -2,21 +2,22 @@
 <empty wx:if="{{!o}}" title="这笔订单不在当前账号下" desc="可能已切换身份，返回订单列表看看" />
 <view wx:else class="page {{bar?'page-bar':''}}">
   <view wx:if="{{fresh}}" class="notice fr">{{guest?'房间已经为你留好。付款后前台会更快为你办理入住。':'预订已建好，房态已占用。'}}</view>
-  <view class="top-l">
-    <view class="between"><text class="sub">{{o.kindText}}<block wx:if="{{o.group}}"> · {{o.group}}</block><block wx:if="{{building}}"> · {{building}}包栋</block></text><text class="tag {{o.status}}">{{o.statusText}}</text></view>
-    <block wx:if="{{isStay}}">
-      <view class="rn"><text wx:for="{{rooms}}" wx:key="*this" class="num rn-i">{{item}}</text></view>
-      <view class="sub">{{roomTypes}}</view>
+  <view wx:if="{{isStay}}" class="deep key">
+    <view class="deep-bg"><scene kind="{{scene}}" light="night" h="{{420}}" /></view><view class="key-sh" />
+    <view class="deep-in key-in">
+      <view class="between"><text class="sub clip">{{roomTypes}}<block wx:if="{{o.group}}"> · {{o.group}}</block><block wx:if="{{building}}"> · 包栋</block></text><text class="tag ktag">{{o.statusText}}</text></view>
+      <view class="rn"><text wx:for="{{rooms}}" wx:key="*this" class="num rn-i {{rooms.length>3?'sm':''}}">{{item}}</text></view>
       <view class="dates">
         <view><view class="sub">入住 {{in2}}</view><view class="dd">{{in1}}</view></view><view class="nn num">{{nights}} 晚</view><view class="right"><view class="sub">离店 {{out2}}</view><view class="dd">{{out1}}</view></view>
       </view>
-      <view class="marks" wx:if="{{o.status!=='cancelled'}}"><view wx:for="{{marks}}" wx:key="k" class="mk {{item.on?'on':''}}"><view class="mk-l" /><text>{{item.k}}</text><text class="num s mute">{{item.t||'—'}}</text></view></view>
-    </block>
-    <block wx:else>
-      <view class="tt">{{o.title}}</view>
-      <view class="sub num"><block wx:if="{{o.table}}">{{o.table}} 桌 · </block>{{when||o.created}}<block wx:if="{{o.source}}"> · {{o.source}}</block></view>
-    </block>
+    </view>
   </view>
+  <view wx:else class="panel-p row g24">
+    <still name="{{first}}" kind="{{o.kind}}" size="{{144}}" />
+    <view class="grow"><view class="row g16"><text class="tag {{o.status}}">{{o.statusText}}</text><text class="sub">{{o.kindText}}</text></view><view class="tt">{{o.title}}</view><view class="sub num"><block wx:if="{{o.table}}">{{o.table}} 桌 · </block>{{when||o.created}}<block wx:if="{{o.source}}"> · {{o.source}}</block></view></view>
+  </view>
+  <view class="marks" wx:if="{{isStay&&o.status!=='cancelled'}}"><view wx:for="{{marks}}" wx:key="k" class="mk {{item.on?'on':''}}"><view class="mk-l" /><text>{{item.k}}</text><text class="num s mute">{{item.t||'—'}}</text></view></view>
+  <view wx:if="{{o.paying}}" class="notice mt24">这笔订单正在等待付款确认，确认前不能修改或取消。</view>
 
   <view wx:if="{{dirty.length}}" class="notice warn mt24"><view class="grow">下列房间还不能入住，处理好再办理：<view class="chips mt16"><view wx:for="{{dirty}}" wx:key="id" class="chip num" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="openRoom">{{item.name}} {{item.st}}</view></view></view></view>
 
