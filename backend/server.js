@@ -10,6 +10,7 @@ const {view,dispatch,demoState,readOnly} = require('./actions')
 const {daily} = require('./domains/stay')
 const {orders,reports} = require('./reports')
 const {version} = require('../package.json')
+const {wxConfig,propertySeed,sessionManager,requireSettlement} = require('./identity')
 
 const demoUsers = new Map([
   ['demo-staff',{role:'staff'}],
@@ -58,20 +59,31 @@ function handle(db, req, actor, url, params) {
   const {state,result,replayed}=db.write({key,hash,revision},invoke)
   return {data:view(state,actor),result,replayed}
 }
-function createServer({file=':memory:',seed=createState,users=demoUsers}={}) {
+function createServer({file=':memory:',seed,users=demoUsers,wechat,channelKeys={}}={}) {
+  const channel=Object.keys(channelKeys).length && require('./channel').makeChannelHandler({keys:channelKeys})
   if(file!==':memory:') mkdirSync(dirname(file),{recursive:true})
-  const db=openStore(file,seed)
+  const db=openStore(file,seed||(wechat?propertySeed:createState))
+  const auth=wechat?sessionManager(db,wechat):users
+  const mode=wechat?'wechat':'demo'
   const server=http.createServer(async (req,res)=>{
     res.setHeader('Content-Type','application/json; charset=utf-8')
     res.setHeader('Cache-Control','no-store')
     try {
       const url=new URL(req.url,'http://localhost')
       if(req.method==='GET' && url.pathname==='/api/health') {
-        return res.end(JSON.stringify({ok:true,version}))
+        return res.end(JSON.stringify({ok:true,version,mode}))
       }
-      const user=users.get(req.headers.authorization?.match(/^Bearer ([^ ]+)$/)?.[1])
-      assert(user,'登录身份无效',401)
       const params=req.method==='POST'?await body(req):null
+      if(url.pathname.startsWith('/api/channel/')) {
+        assert(channel,'未找到接口',404)
+        return res.end(JSON.stringify({ok:true,...channel(db,req,url,params)}))
+      }
+      if(wechat && req.method==='POST' && url.pathname==='/api/login') {
+        return res.end(JSON.stringify({ok:true,data:await auth.login(params)}))
+      }
+      const user=auth.get(req.headers.authorization?.match(/^Bearer ([^ ]+)$/)?.[1])
+      assert(user,'登录身份无效',401)
+      if(wechat && params) requireSettlement(user.role,url.pathname,params)
       const reply=handle(db,req,{...user,now:new Date().toISOString()},url,params)
       res.end(JSON.stringify({ok:true,...reply}))
     } catch(error) {
@@ -85,10 +97,15 @@ function createServer({file=':memory:',seed=createState,users=demoUsers}={}) {
   return server
 }
 if(require.main===module) {
-  const file=resolve(process.env.PMS_DB||'.data/property.sqlite')
-  const server=createServer({file,seed:process.env.PMS_EMPTY==='1'?createState:demoState})
+  const mode=process.env.PMS_MODE||'demo'
+  assert(['demo','wechat'].includes(mode),'PMS_MODE 必须是 demo 或 wechat')
+  const wechat=mode==='wechat'?wxConfig(process.env):null
+  const file=resolve(process.env.PMS_DB||(wechat?'.data/wechat.sqlite':'.data/property.sqlite'))
+  const channelKeys=JSON.parse(process.env.PMS_CHANNEL_KEYS||'{}')
+  const seed=wechat?propertySeed:process.env.PMS_EMPTY==='1'?createState:demoState
+  const server=createServer({file,seed,wechat,channelKeys})
   server.listen(Number(process.env.PORT||3789),'127.0.0.1',()=>{
-    console.log('栖湖山居 PMS '+version+'  http://127.0.0.1:'+server.address().port+'  本机演示')
+    console.log('栖湖山居 PMS '+version+'  http://127.0.0.1:'+server.address().port+'  '+mode)
   })
   for(const signal of ['SIGTERM','SIGINT']) process.once(signal,()=>server.close())
 }
