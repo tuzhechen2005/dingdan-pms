@@ -46,7 +46,7 @@
     <view class="sec-h"><text class="sec-t">预售券抵房费</text><text class="sub">每单一张，超出不退</text></view>
     <view class="chips"><view wx:for="{{vouchers}}" wx:key="code" class="chip {{f.voucher===item.code?'on':''}}" data-c="{{item.code}}" bindtap="voucher">抵 {{item.text}}，{{item.end}}止</view></view>
   </view>
-  <view wx:if="{{guest}}" class="sub mt32">提交后先为你留房，可到订单里付款；未付款前可以自行取消。</view>
+  <view wx:if="{{guest}}" class="sub mt32">提交后先为您留房，可到订单里付款；未付款前可以自行取消。</view>
 </view>
 <view class="bar">
   <view class="grow">

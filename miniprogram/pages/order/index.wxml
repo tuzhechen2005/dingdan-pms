@@ -1,7 +1,7 @@
 <pg load="{{load}}" err="{{loadErr}}" bind:retry="retry">
 <empty wx:if="{{!o}}" title="这笔订单不在当前账号下" desc="可能已切换身份，返回订单列表看看" />
 <view wx:else class="page {{bar?'page-bar':''}}">
-  <view wx:if="{{fresh}}" class="notice fr">{{guest?'房间已经为你留好。付款后前台会更快为你办理入住。':'预订已建好，房态已占用。'}}</view>
+  <view wx:if="{{fresh}}" class="notice fr">{{guest?'房间已经为您留好。付款后前台会更快为您办理入住。':'预订已建好，房态已占用。'}}</view>
   <view wx:if="{{isStay}}" class="deep key">
     <view class="deep-bg"><scene kind="{{scene}}" light="night" h="{{420}}" /></view><view class="key-sh" />
     <view class="deep-in key-in">
@@ -39,7 +39,7 @@
       <view class="hr" />
       <view class="kv"><text class="k">合计</text><text class="v num tot">{{o.total}}</text></view>
       <view wx:if="{{off}}" class="kv"><text class="k">结算减免</text><text class="v num wood">-{{off}}</text></view>
-      <view wx:for="{{pays}}" wx:key="id" class="kv"><text class="k">{{item.text}}<block wx:if="{{item.sim}}">（模拟）</block> <text class="num s">{{item.at}}</text></text><text class="v num">{{item.amount}}</text></view>
+      <view wx:for="{{pays}}" wx:key="id" class="kv"><text class="k">{{item.text}}<block wx:if="{{item.sim}}">（模拟）</block><text class="num s pt">{{item.at}}</text></text><text class="v num">{{item.amount}}</text></view>
       <view wx:if="{{o.pay==='credit'}}" class="kv"><text class="k">企业签单</text><text class="v">{{company}}</text></view>
     </view>
   </view>
